@@ -511,6 +511,24 @@
   <link rel="stylesheet" href="/white5-navigation.css?v=1">
   <script defer src="/white5-navigation.js?v=1"></script>
   <link rel="stylesheet" href="/white5-text-contrast.css?v=20261109">
+  <style id="white5-home-whatsapp-morph">
+    .home-whatsapp-slot { display: none; }
+    @media (max-width: 600px) {
+      .home-whatsapp-ready .site-header__quote { display: none; }
+      .home-whatsapp-ready .home-whatsapp-slot { display: block; order: 3; width: 100%; height: 56px; }
+      .home-whatsapp-ready .white5-whatsapp-float {
+        box-sizing: border-box; top: calc(var(--wa-y) + var(--wa-view) - env(safe-area-inset-bottom, 0px) * var(--wa-t));
+        left: var(--wa-x); bottom: auto; width: var(--wa-width); height: var(--wa-height); min-height: 0;
+        justify-content: center; gap: var(--wa-gap); padding: 6px;
+        color: #fff; background: #08783f; transition: none; transform: none;
+      }
+      .home-whatsapp-ready .white5-whatsapp-float:hover { transform: none; color: #fff; }
+      .home-whatsapp-ready .white5-whatsapp-float__icon { flex: 0 0 34px; }
+      .home-whatsapp-ready .white5-whatsapp-float__label {
+        display: block; overflow: hidden; max-width: var(--wa-label); opacity: var(--wa-opacity);
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -533,6 +551,7 @@
         <a href="/index.html#contact">Contact</a>
       </nav>
       <a class="site-header__quote" href="/services.html#estimate">Get Free Estimate</a>
+      <span class="home-whatsapp-slot" aria-hidden="true"></span>
     </div>
   </header>
 
@@ -647,5 +666,42 @@
     }
   </script>
   <script src="/white5-service-carousel.js?v=20261115-arrows" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const slot = document.querySelector('.home-whatsapp-slot');
+      const link = document.querySelector('.white5-whatsapp-float');
+      if (!slot || !link) return;
+      const mobile = window.matchMedia('(max-width: 600px)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let frame = 0;
+      function updateWhatsApp() {
+        frame = 0;
+        document.body.classList.toggle('home-whatsapp-ready', mobile.matches);
+        if (!mobile.matches) return;
+        const rect = slot.getBoundingClientRect();
+        const scroll = Math.max(0, window.scrollY);
+        const progress = Math.min(1, scroll / 112);
+        const t = reducedMotion.matches ? +(progress >= 0.5) : progress * progress * (3 - 2 * progress);
+        const mix = (start, end) => start + (end - start) * t;
+        const style = link.style;
+        style.setProperty('--wa-x', mix(rect.left, 14) + 'px');
+        style.setProperty('--wa-y', mix(rect.top, -146) + 'px');
+        style.setProperty('--wa-view', t * 100 + '%');
+        style.setProperty('--wa-t', t);
+        style.setProperty('--wa-width', mix(rect.width, 50) + 'px');
+        style.setProperty('--wa-height', mix(56, 50) + 'px');
+        style.setProperty('--wa-gap', mix(10, 0) + 'px');
+        style.setProperty('--wa-label', Math.max(0, (1 - t * 1.35) * 180) + 'px');
+        style.setProperty('--wa-opacity', Math.max(0, 1 - t * 1.55));
+      }
+      function queueUpdate() { if (!frame) frame = requestAnimationFrame(updateWhatsApp); }
+      updateWhatsApp();
+      addEventListener('scroll', queueUpdate, { passive: true });
+      addEventListener('resize', queueUpdate, { passive: true });
+      addEventListener('pageshow', queueUpdate);
+      reducedMotion.addEventListener('change', queueUpdate);
+      if ('ResizeObserver' in window) new ResizeObserver(queueUpdate).observe(slot);
+    });
+  </script>
 </body>
 </html>
