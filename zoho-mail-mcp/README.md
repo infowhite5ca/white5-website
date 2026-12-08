@@ -12,6 +12,13 @@ named entrypoint and deploy with existing dashboard variables preserved.
 Do not deploy an older standalone-only version that lacks `White5Service`.
 See [the recovery report](../WHITE5-AUTH-RECOVERY.md) for the October 18 fix.
 
+Gateway authorization now handles invalid/expired client registrations with a
+safe HTTP 400 page, and returns PKCE errors only to a validated redirect URI.
+New gateway client registrations do not expire automatically: ChatGPT may cache
+the client ID across reconnects. Access tokens still expire after one hour and
+refresh tokens after 90 days. This does not restore registrations already removed
+by the old KV TTL; those clients need a fresh registration through the app.
+
 Private remote MCP connector for the `info@white5.ca` Zoho Mail mailbox. It is a separate Cloudflare Worker and does not change the website AI assistant.
 
 ## Available tools

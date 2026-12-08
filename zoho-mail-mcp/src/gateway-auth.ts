@@ -47,7 +47,9 @@ export const gatewayOptions = {
   },
   accessTokenTTL: 60 * 60,
   refreshTokenTTL: 60 * 60 * 24 * 90,
-  clientRegistrationTTL: 60 * 60 * 24 * 90,
+  // OAuth clients are cached by ChatGPT across reconnects. Expire tokens, not
+  // the client registration it needs to renew an existing connection.
+  clientRegistrationTTL: undefined,
 } satisfies OAuthProviderOptions<ConnectorEnv>;
 
 const gatewayProvider = new OAuthProvider<ConnectorEnv>(gatewayOptions);

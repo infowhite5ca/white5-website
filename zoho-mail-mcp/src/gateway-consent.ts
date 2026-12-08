@@ -1,4 +1,5 @@
 import type { ConnectorEnv } from "./zoho-client";
+import { AuthorizationError } from "@cloudflare/workers-oauth-provider";
 import { authHandler } from "./zoho-auth-handler";
 
 const COOKIE_NAME = "__Host-white5_consent";
@@ -19,7 +20,10 @@ function cookieValue(request: Request, name: string): string {
   const cookie = request.headers.get("cookie") || "";
   for (const part of cookie.split(";")) {
     const [key, ...value] = part.trim().split("=");
-    if (key === name) return decodeURIComponent(value.join("="));
+    if (key === name) {
+      try { return decodeURIComponent(value.join("=")); }
+      catch { return ""; }
+    }
   }
   return "";
 }
@@ -37,6 +41,36 @@ function htmlResponse(html: string, nonce: string): Response {
 }
 
 export async function gatewayConsent(request: Request, env: ConnectorEnv): Promise<Response> {
+  try {
+    return await handleConsent(request, env);
+  } catch (error) {
+    if (error instanceof AuthorizationError) {
+      // The provider only attaches redirectUri after validating the client's registration.
+      if (error.redirectUri) {
+        const redirect = new URL(error.redirectUri);
+        redirect.searchParams.set("error", error.code);
+        redirect.searchParams.set("error_description", error.description);
+        if (error.state) redirect.searchParams.set("state", error.state);
+        if (error.issuer) redirect.searchParams.set("iss", error.issuer);
+        return new Response(null, { status: 302, headers: { location: redirect.toString(), "cache-control": "no-store" } });
+      }
+      const invalidClient = error.description === "Invalid client_id";
+      const explanation = invalidClient
+        ? "This White5 connection's OAuth client registration is missing or has expired. Start a new White5 connection with a fresh client registration. This old authorization link cannot be reused."
+        : "The authorization request is invalid. Start the connection again from your app.";
+      return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>White5 authorization</title></head><body><main><h1>White5 connection needs renewal</h1><p>${escapeHtml(explanation)}</p><p>Error: ${escapeHtml(invalidClient ? "invalid_client" : error.code)}</p></main></body></html>`, {
+        status: 400,
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'" },
+      });
+    }
+    // Storage/network failures are not invalid credentials; do not leak request or secret data.
+    return new Response("White5 authorization is temporarily unavailable. Try again later.", {
+      status: 503, headers: { "cache-control": "no-store", "retry-after": "30" },
+    });
+  }
+}
+
+async function handleConsent(request: Request, env: ConnectorEnv): Promise<Response> {
   if (!env.GATEWAY_OAUTH_KV) return new Response("Gateway OAuth storage is not configured.", { status: 503 });
 
   if (request.method === "GET") {
