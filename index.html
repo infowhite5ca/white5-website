@@ -534,110 +534,138 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
   <style id="white5-home-typography-refresh">
-    /* Homepage-only refresh; preserve logo, service links, tracking and shared styles on other pages. */
-    body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
-    body h1, body h2, body h3, body .site-navigation a, body .site-navigation summary,
-    body .site-header__quote, body .water-btn, body .ghost-btn, body .mobile-bottom-bar a,
-    body .quote-calculator button, body .quote-result strong {
-      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      font-weight: 700; -webkit-text-stroke: 0; text-shadow: none;
-    }
-    body h1 { font-size: clamp(2.15rem, 4.2vw, 3.7rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 14px; }
-    body h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; }
-    body h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.3; }
-    body .site-navigation a, body .site-navigation summary { font-size: 1rem; }
-    body .site-header__quote, body .water-btn, body .ghost-btn, body .mobile-bottom-bar a { font-size: 1rem; min-height: 46px; padding: 10px 16px; }
-    body .mobile-bottom-bar a:first-child { background: #dceef5; animation: none; box-shadow: none; border: 1px solid #b6f2ff; color: #06283c; }
-    .hero-pricing { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 18px; max-width: 620px; }
-    .hero-pricing a { display: flex; flex-direction: column; gap: 4px; padding: 12px; background: rgba(4,30,50,.75); border: 1px solid rgba(174,231,255,.45); border-radius: 12px; }
-    .hero-pricing a:hover { border-color: #a5efff; }
-    .hero-pricing span { font-size: .85rem; font-weight: 600; }
-    .hero-pricing strong { font-size: clamp(1.55rem,3vw,2.2rem); line-height: 1.1; color: #a5efff; }
-    .hero-pricing small { font-size: .72rem; color: #d6eaff; line-height: 1.3; }
-    .hero-main .hero-price-note { font-size: .75rem; margin-top: 8px; }
-    .hero-main .hero-trust { font-size: .9rem; font-weight: 650; margin-top: 10px; color: #fff; }
-    .hero-actions { margin-top: 16px; }
-    @media (max-width: 600px) {
-      .site-header__inner { gap: 6px; padding-bottom: 9px; }
-      .site-header__brand { flex-basis: 98px; width: 98px; height: 73px; }
-      .site-header__brand img { width: 145px; margin: -8px 0 0 -24px; }
-      .hero { padding-top: 22px; }
-      body h1 { font-size: clamp(1.9rem, 7.1vw, 2.6rem); }
-      .hero-main { width: 100%; }
-      .hero-pricing { width: 100%; }
-      body .mobile-bottom-bar a { padding: 8px 10px; font-size: .95rem; }
-    }
-    /* Full homepage backdrop: continuous navy palette and quiet water texture. */
-    body { position: relative; isolation: isolate; }
-    body::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: url("/water.png") center top / min(1200px, 100vw) auto repeat-y;
-      opacity: .04;
-    }
-    /* Navy hero with exterior photo fragments and a restrained water texture. */
-    body { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body h1, body h2, body h3, body .site-navigation a, body .site-navigation summary,
-    body .site-header__quote, body .water-btn, body .ghost-btn, body .mobile-bottom-bar a,
-    body .mobile-bottom-bar a.secondary, body .quote-calculator button, body .quote-result strong {
-      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-weight: 700; -webkit-text-stroke: 0; text-shadow: none;
-    }
-    body .mobile-bottom-bar a.secondary { font-size: 1rem; padding: 8px 10px; min-height: 46px; }
-    .hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(145deg,#041423 0%,#092b49 55%,#0c3153 100%); }
-    .hero::before,.hero::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; }
-    .hero::before {
-      background:
-        linear-gradient(90deg,rgba(4,20,35,.92),rgba(4,20,35,.66) 48%,rgba(4,20,35,.28)),
-        url("/images/deck-cleaning-staining-calgary-hero.webp") right bottom / 70% auto no-repeat,
-        url("/wc-white5.jpg") left top / 64% auto no-repeat;
-      opacity:.55; mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%);
-    }
-    .hero::after { background:url("/water.png") center top / 100% auto repeat-y; opacity:.065; mask-image:linear-gradient(#000,transparent 85%); }
-    .hero-main { text-align:left; min-width:0; }
-    .hero-main .eyebrow { color:#a9d8ed; font-size:.85rem; letter-spacing:.025em; }
-    body .hero-service-heading { font-size:clamp(1.8rem,3.5vw,3.1rem); font-weight:800; letter-spacing:-.035em; line-height:1.15; max-width:720px; }
-    .hero-service-heading a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid rgba(190,232,255,.18); }
-    .hero-service-heading a:hover { color:#a5efff; }
-    .hero-service-arrow,.hero-price-arrow { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border:1px solid rgba(190,232,255,.55); border-radius:50%; color:#fff; font:500 20px/1 "Manrope",sans-serif; background:rgba(4,20,35,.65); }
-    .hero-visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    .hero-pricing { grid-template-columns:1fr; max-width:620px; gap:9px; }
-    .hero-pricing a { position:relative; min-height:108px; padding:13px 56px 13px 16px; align-items:flex-start; justify-content:center; text-align:left; overflow:hidden; border-radius:13px; background-color:#082941; background-size:cover; background-repeat:no-repeat; }
-    .hero-pricing .hero-price-window { background-image:linear-gradient(90deg,#062238,rgba(6,34,56,.96) 38%,rgba(6,34,56,.55) 72%,rgba(6,34,56,.25)),url("/images/window-cleaning-10.png"); background-position:center,right center; }
-    .hero-pricing .hero-price-gutter { background-image:linear-gradient(90deg,#062238,rgba(6,34,56,.96) 38%,rgba(6,34,56,.55) 72%,rgba(6,34,56,.25)),url("/images/gutter-cleaning-1.jpg"); background-position:center,right center; }
-    .hero-pricing .hero-price-label { font-size:.9rem; font-weight:700; }
-    .hero-pricing strong { font-size:clamp(1.7rem,3vw,2.15rem); font-weight:800; }
-    .hero-pricing .hero-price-arrow { position:absolute; right:12px; top:50%; transform:translateY(-50%); }
-    .hero-pricing a:focus-visible,.hero-service-heading a:focus-visible { outline:3px solid #a5efff; outline-offset:3px; }
-    @media(max-width:640px) {
-      .hero::before { background:
-        linear-gradient(180deg,rgba(4,20,35,.65),rgba(4,20,35,.85) 44%,rgba(4,20,35,.48)),
-        url("/wc-white5.jpg") right top / 100% auto no-repeat,
-        url("/images/deck-cleaning-staining-calgary-hero.webp") right bottom / 100% auto no-repeat;
-        opacity:.52;
-      }
-      .hero-main { text-align:left; }
-      body .hero-service-heading { font-size:clamp(1.48rem,6.2vw,2.2rem); }
-      .hero-service-heading a { padding:7px 0; }
-      .hero-main .hero-price-note { font-size:.72rem; }
-      .hero-main .hero-trust { text-align:left; }
-      .hero-pricing a { min-height:100px; }
-      body .mobile-bottom-bar a.secondary { font-size:.95rem; }
-    }
-    /* CTA hierarchy: matching heights, distinct primary and secondary emphasis. */
-    .hero-actions { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); max-width:620px; gap:10px; }
-    body .hero-actions a, body .mobile-bottom-bar a { min-height:48px; border-radius:12px; font-weight:800; font-size:1rem; }
-    body .hero-actions .water-btn, body .mobile-bottom-bar a.secondary { background:#8de1fa; color:#06283c; border:1px solid #b6f2ff; box-shadow:none; }
-    body .hero-actions .ghost-btn, body .mobile-bottom-bar a:first-child { background:#102d46; color:#edf8ff; border:1px solid #668ba5; box-shadow:none; }
-    body .hero-actions .water-btn:hover, body .mobile-bottom-bar a.secondary:hover { background:#b3efff; }
-    body .hero-actions .ghost-btn:hover, body .mobile-bottom-bar a:first-child:hover { background:#1b405d; }
-    @media(max-width:640px) {
-      .mobile-bottom-bar { grid-template-columns:minmax(0,1fr) minmax(0,2fr); padding:8px; gap:8px; border-radius:16px; }
-      body .mobile-bottom-bar a, body .mobile-bottom-bar a.secondary { min-height:48px; padding:8px 7px; font-size:clamp(.82rem,3.6vw,1rem); }
-      body .hero-actions a { padding:10px 8px; font-size:clamp(.8rem,3.5vw,1rem); }
-    }
+  /* Warm cedar + daylight blue. Homepage-scoped to leave other pages intact. */
+  .light-home { --text:#0c3554; --muted:#37566a; --ink:#0c3554; --card:#fff; --card-border:#dce5e8; --shadow:0 8px 24px rgba(23,49,62,.075); --radius:16px; font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:linear-gradient(180deg,#faf5ed,#fffdf9 38%,#f7efe4); }
+  .light-home a { color:#0c3554; }
+  .light-home h1,.light-home h2,.light-home h3,.light-home .site-navigation a,.light-home .site-navigation summary,.light-home .site-header__quote,.light-home .water-btn,.light-home .ghost-btn,.light-home .mobile-bottom-bar a,.light-home .mobile-bottom-bar a.secondary {
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; font-weight:750; -webkit-text-stroke:0; text-shadow:none;
+  }
+  .light-home h1,.light-home h2,.light-home h3 { color:#0a3557; letter-spacing:-.025em; line-height:1.2; }
+  .light-home h2 { font-size:clamp(1.65rem,3vw,2.35rem); }
+  .light-home h3 { font-size:clamp(1.2rem,2vw,1.45rem); }
+  .light-home .site-header { background:linear-gradient(100deg,rgba(255,246,230,.92),rgba(249,225,194,.78)),url("/images/white5-deck-restoration-calgary-detail.webp") center 48% / cover; color:#0a3557; border-color:#dfc9ad; }
+  .light-home .site-navigation a,.light-home .site-navigation summary { font-size:1rem; color:#0a3557; }
+  .light-home .site-navigation__services { background:#fffaf2; border-color:#d8bd9d; }
+  .light-home .site-navigation__services a:hover,.light-home .site-navigation__services a[aria-current=page] { background:#e0f2fa; color:#0a3557; }
+  .light-home .site-navigation summary::after { border-color:#076a9f; }
+  .light-home .site-header__toggle { background:#0a426a; color:white; border:1px solid #0a426a; border-radius:12px; }
+  .light-home .site-header :focus-visible { outline-color:#0877b4; }
+  .light-home .hero { position:relative; isolation:isolate; overflow:hidden; padding:clamp(26px,4vw,60px) 0 38px; background:#e7f5fa; }
+  .light-home .hero::before { content:""; position:absolute; inset:0; z-index:-1; background:
+    linear-gradient(90deg,rgba(244,251,253,.99) 0%,rgba(244,251,253,.96) 39%,rgba(244,251,253,.60) 60%,rgba(246,226,196,.08) 100%),
+    url("/images/white5-deck-restoration-calgary-large.webp") right bottom / 76% auto no-repeat,
+    url("/wc-white5.jpg") right top / 66% auto no-repeat,
+    linear-gradient(135deg,#e6f8ff,#f5ddbd); }
+  .light-home .hero::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:url("/water.png") left top / min(700px,100%) auto no-repeat; opacity:.045; mix-blend-mode:multiply; }
+  .light-home .hero-grid { grid-template-columns:minmax(0,1fr); }
+  .light-home .hero-main { max-width:690px; min-width:0; margin:0; text-align:left; }
+  .light-home .hero-main .eyebrow { color:#12567c; font-size:.87rem; letter-spacing:.01em; text-shadow:none; }
+  .light-home .hero-service-heading { font-size:clamp(1.65rem,3.5vw,3.05rem); line-height:1.15; font-weight:800; margin-bottom:14px; max-width:660px; }
+  .light-home .hero-service-heading a { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid rgba(16,83,125,.15); color:#0a3557; }
+  .light-home .hero-service-heading a:hover { color:#076da4; }
+  .hero-service-arrow,.hero-price-arrow { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px; border-radius:50%; background:#0876b2; color:white; font:600 19px/1 "Manrope",sans-serif; }
+  .hero-visually-hidden { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+  .light-home .hero-main p { color:#234d65; font-size:1rem; }
+  .light-home .hero-pricing { display:grid; grid-template-columns:1fr; max-width:620px; gap:10px; margin-top:16px; }
+  .light-home .hero-pricing a { position:relative; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; min-height:100px; gap:3px; padding:12px 52px 12px 15px; border:1px solid #b8dbe9; border-radius:14px; background-color:#fff; background-repeat:no-repeat; background-size:cover; overflow:hidden; box-shadow:0 4px 14px rgba(17,71,96,.08); }
+  .light-home .hero-pricing .hero-price-window { background-image:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 37%,rgba(255,255,255,.75) 58%,rgba(255,255,255,.06)),url("/images/window-cleaning-2.jpg"); background-position:center,right center; }
+  .light-home .hero-pricing .hero-price-gutter { background-image:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 37%,rgba(255,255,255,.75) 58%,rgba(255,255,255,.06)),url("/images/gutter-cleaning-1.jpg"); background-position:center,right center; }
+  .light-home .hero-pricing a:hover { border-color:#0876b2; }
+  .light-home .hero-price-label { font-size:.9rem; font-weight:750; }
+  .light-home .hero-pricing strong { font-size:clamp(1.65rem,3vw,2.3rem); line-height:1.05; color:#076ca6; font-weight:800; }
+  .light-home .hero-pricing small { font-size:.73rem; color:#37566a; line-height:1.3; }
+  .light-home .hero-price-arrow { position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+  .light-home .hero-main .hero-price-note { font-size:.73rem; margin-top:7px; }
+  .light-home .hero-main .hero-trust { font-size:.88rem; font-weight:750; margin-top:10px; }
+  .light-home .hero-main .jiffy-reviews { font-size:.84rem; margin-top:15px; }
+  .light-home .hero-actions { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); max-width:620px; gap:9px; margin-top:16px; }
+  body.light-home .site-header__quote,body.light-home .hero-actions .water-btn,body.light-home .service-actions .water-btn,body.light-home .mobile-bottom-bar a.secondary {
+    color:#fff; background:linear-gradient(135deg,#087dbb,#075d9a); border:1px solid #076ca6; box-shadow:0 4px 12px rgba(7,92,153,.17); text-shadow:none; -webkit-text-stroke:0; animation:none; font-family:"Manrope",system-ui,sans-serif; font-weight:800;
+  }
+  body.light-home .hero-actions .ghost-btn,body.light-home .service-actions .ghost-btn,body.light-home .mobile-bottom-bar a:first-child { background:#fff; color:#0a426a; border:1px solid #8eb9d0; box-shadow:none; text-shadow:none; -webkit-text-stroke:0; animation:none; font-family:"Manrope",system-ui,sans-serif; font-weight:750; }
+  body.light-home .site-header__quote,body.light-home .hero-actions a,body.light-home .service-actions a,body.light-home .mobile-bottom-bar a { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:10px 12px; border-radius:12px; font-size:1rem; line-height:1.2; text-align:center; }
+  body.light-home .hero-actions .water-btn:hover,body.light-home .service-actions .water-btn:hover,body.light-home .mobile-bottom-bar a.secondary:hover,body.light-home .site-header__quote:hover { background:#07578c; }
+  body.light-home .hero-actions .ghost-btn:hover,body.light-home .service-actions .ghost-btn:hover,body.light-home .mobile-bottom-bar a:first-child:hover { background:#e7f5fb; }
+  .light-home a:focus-visible { outline:3px solid #0076b5; outline-offset:3px; }
+  .light-home #services { background:rgba(255,255,255,.57); }
+  .light-home .section-head { margin-bottom:20px; }
+  .light-home .section-head h2::after { content:""; display:block; height:4px; width:42px; margin-top:8px; border-radius:4px; background:#47b9ec; }
+  .light-home .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .light-home .service-card { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:stretch; gap:14px; padding:12px; background:#fff !important; background-image:none !important; border:1px solid #e3e6e6; box-shadow:var(--shadow); }
+  .light-home .service-card .service-cover,.light-home .service-card .service-carousel { width:100%; height:100%; min-height:180px; margin:0; border-radius:12px; box-shadow:none; }
+  .light-home .service-card .service-cover { object-fit:cover; }
+  .light-home .service-card .service-carousel__track > img { min-height:0; height:100%; width:100%; border-radius:0; }
+  .light-home .service-content-home { display:flex; flex-direction:column; min-width:0; gap:6px; }
+  .light-home .service-card h3 { min-height:0; margin:0; display:block; font-size:1.15rem; }
+  .light-home .service-card p,.light-home .service-card ul { min-height:0; margin:0; font-size:.87rem; line-height:1.5; }
+  .light-home .service-card ul { padding-left:17px; }
+  .light-home .service-actions { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); margin-top:auto; padding-top:8px; gap:7px; }
+  body.light-home .service-actions a { min-height:44px; font-size:.85rem; padding:8px 5px; }
+  .light-home .trust-section { padding:16px 0; }
+  .light-home .trust-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:15px; border:1px solid #e1c6a5; border-radius:16px; background:linear-gradient(100deg,rgba(255,246,230,.9),rgba(249,225,194,.79)),url("/images/white5-deck-restoration-calgary-detail.webp") center / cover; }
+  .light-home .trust-strip > div { display:flex; align-items:center; justify-content:center; gap:10px; padding:5px 12px; color:#0a3557; font-size:.85rem; font-weight:650; }
+  .light-home .trust-strip > div + div { border-left:1px solid #d9bd99; }
+  .light-home .trust-strip strong { display:block; font-weight:800; }
+  .light-home .trust-strip svg { flex:0 0 29px; width:29px; height:29px; fill:none; stroke:#0a426a; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .light-home .gallery-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:none; }
+  .light-home .gallery-link { font-weight:750; color:#076ca6; white-space:nowrap; font-size:.9rem; }
+  .light-home .home-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .light-home .home-gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-radius:12px; }
+  .light-home #step-challenge > .container { background:#fff9ef; border:1px solid #e6d5bf; border-radius:16px; padding:20px; }
+  .light-home #step-challenge p { margin-bottom:8px; }
+  .light-home #step-challenge a,.light-home .jiffy-reviews a { color:#076ca6; text-decoration:underline; text-underline-offset:3px; }
+  .light-home .faq-card,.light-home .review-card { background:#fff; border:1px solid #dce5e8; box-shadow:var(--shadow); }
+  .light-home .faq-card h3,.light-home .review-card h3 { font-size:1.08rem; }
+  .light-home .stars { color:#a7650b; }
+  .light-home .contact-card { background:linear-gradient(90deg,rgba(255,251,244,.98),rgba(255,251,244,.86)),url("/wc-white5.jpg") right center / cover; }
+  .light-home .contact-card h3,.light-home .contact-card > p,.light-home .contact-list li,.light-home .contact-list strong,.light-home .contact-list a { color:#0a3557; font-family:"Manrope",system-ui,sans-serif; text-shadow:none; }
+  .light-home .contact-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:600px; }
+  .light-home .contact-list li { background:rgba(255,255,255,.8); border:1px solid #e1d6c6; overflow-wrap:anywhere; }
+  .light-home footer { background:#eaddc9; color:#395365; border-color:#d9c8b4; }
+  .light-home footer a { color:#0a426a; }
+  @media(max-width:1060px) {
+    .light-home .services-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .light-home .service-card { grid-template-columns:1fr; }
+    .light-home .service-card .service-cover,.light-home .service-card .service-carousel { height:auto; min-height:0; aspect-ratio:16/10; }
+    .light-home .site-header__inner { gap:8px; padding-bottom:9px; }
+  }
+  @media(max-width:640px) {
+    .light-home .site-header__brand { flex-basis:98px; width:98px; height:73px; }
+    .light-home .site-header__brand img { width:145px; margin:-8px 0 0 -24px; }
+    .light-home .hero { padding:22px 0 25px; }
+    .light-home .hero::before { background:
+      linear-gradient(180deg,rgba(247,252,254,.96) 0%,rgba(247,252,254,.94) 44%,rgba(249,238,219,.88) 100%),
+      url("/wc-white5.jpg") right top / 100% auto no-repeat,
+      url("/images/white5-deck-restoration-calgary-large.webp") right bottom / auto 76% no-repeat,
+      #e4f5fc; }
+    .light-home .hero-main { width:100%; }
+    .light-home .hero-service-heading { font-size:clamp(1.38rem,6vw,2rem); }
+    .light-home .hero-service-heading a { padding:6px 0; }
+    .light-home .hero-main p { font-size:.92rem; }
+    .light-home .hero-pricing a { min-height:95px; }
+    .light-home .hero-price-note { font-size:.72rem; }
+    body.light-home .hero-actions a { font-size:clamp(.82rem,3.6vw,1rem); padding:9px 7px; }
+    .light-home .services-grid { grid-template-columns:1fr; gap:12px; }
+    .light-home .service-card { grid-template-columns:1fr; padding:13px; gap:11px; }
+    .light-home .service-card .service-cover,.light-home .service-card .service-carousel { aspect-ratio:16/9; }
+    .light-home .service-card h3 { font-size:1.22rem; }
+    .light-home .service-card p,.light-home .service-card ul { font-size:.9rem; }
+    .light-home .service-actions { padding-top:8px; }
+    body.light-home .service-actions a { font-size:.94rem; }
+    .light-home .trust-strip { padding:12px 5px; }
+    .light-home .trust-strip > div { flex-direction:column; text-align:center; gap:6px; padding:3px 6px; font-size:.7rem; }
+    .light-home .trust-strip svg { width:24px; height:24px; flex-basis:24px; }
+    .light-home .home-gallery { grid-template-columns:repeat(4, minmax(120px,1fr)); overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:5px; }
+    .light-home .home-gallery > a { scroll-snap-align:start; }
+    .light-home .gallery-link { font-size:.76rem; }
+    .light-home .contact-list { grid-template-columns:1fr; }
+    .light-home .mobile-bottom-bar { grid-template-columns:minmax(0,1fr) minmax(0,2fr); padding:8px; gap:8px; border-radius:16px; background:#0a3d63; border:1px solid #37739b; box-shadow:0 8px 24px rgba(5,40,62,.25); }
+    body.light-home .mobile-bottom-bar a,body.light-home .mobile-bottom-bar a.secondary { font-size:clamp(.84rem,3.7vw,1rem); padding:8px 6px; min-height:48px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .light-home * { scroll-behavior:auto; } }
   </style>
 </head>
-<body>
+<body class="light-home">
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__brand" href="/" aria-label="White5 home"><img src="/logo.png" alt="White5 Exterior Cleaning" width="1536" height="1024"></a>
@@ -650,7 +678,7 @@
             <a href="/window-cleaning">Window Cleaning</a>
             <a href="/gutter-cleaning">Gutter Cleaning</a>
             <a href="/pressure-washing">Pressure Washing</a>
-            <a href="/deck-fence-cleaning">Deck Cleaning &amp; Staining</a>
+            <a href="/deck-fence-cleaning">Deck &amp; Fence Renovation</a>
           </div>
         </details>
         <a href="/gallery.html">Gallery</a>
@@ -671,43 +699,86 @@
           <p class="eyebrow">White5 Exterior Cleaning | Calgary</p>
           <h1 class="hero-service-heading">
             <a href="/window-cleaning"><span>Window Cleaning</span><span class="hero-service-arrow" aria-hidden="true">→</span></a>
+            <a href="/gutter-cleaning"><span>Gutter Cleaning</span><span class="hero-service-arrow" aria-hidden="true">→</span></a>
             <a href="/pressure-washing"><span>Pressure Washing</span><span class="hero-service-arrow" aria-hidden="true">→</span></a>
-            <a href="/deck-fence-cleaning"><span>Deck Renovation</span><span class="hero-service-arrow" aria-hidden="true">→</span></a>
+            <a href="/deck-fence-cleaning"><span>Deck &amp; Fence Renovation</span><span class="hero-service-arrow" aria-hidden="true">→</span></a>
             <span class="hero-visually-hidden"> in Calgary</span>
           </h1>
-          <p>Professional window and eavestrough cleaning, pressure washing, and deck &amp; fence restoration for Calgary homes. Careful work, clear pricing, and free estimates.</p>
+          <p>Professional exterior cleaning and deck restoration for Calgary homes. Careful work, clear pricing, and free estimates.</p>
           <div class="hero-pricing" aria-label="Starting prices">
             <a class="hero-price-window" href="/window-cleaning"><span class="hero-price-label">Window cleaning from</span><strong>$140</strong><small>Homes up to 2,000 sq ft</small><span class="hero-price-arrow" aria-hidden="true">→</span></a>
             <a class="hero-price-gutter" href="/gutter-cleaning"><span class="hero-price-label">Gutter cleaning from</span><strong>$170</strong><small>Property and access dependent</small><span class="hero-price-arrow" aria-hidden="true">→</span></a>
           </div>
           <p class="hero-price-note">Starting prices + GST. Final estimate depends on scope and access.</p>
           <p class="hero-trust">$2M liability insurance &bull; Free estimates</p>
-          <div class="hero-actions"><a onclick="white5_report_conversion_event();" class="water-btn" href="/services.html#estimate">Get a Free Quote</a><a class="ghost-btn" href="gallery.html">View Gallery</a></div>
+          <div class="hero-actions"><a onclick="white5_report_conversion_event();" class="water-btn" href="/services.html#estimate">Get Free Estimate</a><a class="ghost-btn" href="gallery.html">View Gallery</a></div>
           <p class="jiffy-reviews">
             <strong>85 jobs completed on Jiffy</strong> · 100% approval from customers who rated their service<br>
             <a href="https://jiffyondemand.com/pro/volodymyr-onufriichuk">Read Volodymyr’s verified reviews on Jiffy →</a>
           </p>
         </div>
-        <aside class="contact-card" id="contact">
-          <h3>Contact White5</h3>
-          <p>Need window cleaning, gutter cleaning, eavestrough cleaning, or exterior cleaning in Calgary? Reach out directly for a quick estimate.</p>
-          <ul class="contact-list">
-            <li><strong>Phone</strong><a onclick="return gtag_report_conversion('tel:14034793905');" href="tel:14034793905">403-479-3905</a></li>
-            <li><strong>Email</strong><a href="mailto:info@white5.ca">info@white5.ca</a></li>
-            <li><strong>Location</strong>Calgary, Alberta</li>
-            <li><strong>Hours</strong>Monday to Saturday</li>
-          </ul>
-          <div class="social-links" aria-label="White5 social and contact links">
-            <a class="social-link" href="https://www.instagram.com/white5calgary?igsh=MW00Yzl5bTJtOHBlYw==" target="_blank" rel="noopener" aria-label="Visit White5 on Instagram"><img src="images/instagram-icon.jpg" alt="Instagram icon"></a>
-            <a class="social-link" href="https://youtube.com/@white5.calgary?si=Ix8ZeG43A5u_KNmg" target="_blank" rel="noopener" aria-label="Visit White5 on YouTube"><img src="images/youtube-icon.jpg" alt="YouTube icon"></a>
-            <a class="social-link" href="https://www.google.com/search?q=White5+Exterior+Cleaning+Calgary" target="_blank" rel="noopener" aria-label="Find White5 on Google"><img src="images/google-icon.jpg" alt="Google icon"></a>
-            <a class="social-link" href="https://www.facebook.com/share/1LE6FZqZ7b/" target="_blank" rel="noopener" aria-label="Visit White5 on Facebook"><img src="images/facebook-icon.jpg" alt="Facebook icon"></a>
-            <a onclick="return gtag_report_conversion('https://wa.me/14034793905');" class="social-link" href="https://wa.me/14034793905" target="_blank" rel="noopener" aria-label="Message White5 on WhatsApp"><img src="images/whatsapp-icon.jpg" alt="WhatsApp icon"></a>
-          </div>
-        </aside>
+
       </div>
     </section>
 
+
+<section id="services">
+      <div class="container">
+        <div class="section-head"><h2>Our Services</h2><p>Complete exterior care for Calgary homes.</p></div>
+        <div class="services-grid">
+          <article class="service-card" id="window-cleaning">
+            <img class="service-cover" src="images/window-cleaning-10.png" alt="Window cleaning in Calgary" loading="lazy" decoding="async">
+            <div class="service-content-home">
+              <h3><a href="/window-cleaning">Window Cleaning</a></h3>
+              <p>Streak-free interior and exterior window cleaning, with screen and track cleaning.</p>
+              <ul><li>Interior and exterior glass</li><li>Screens and tracks</li></ul>
+              <div class="service-actions"><a onclick="white5_report_conversion_event();" class="water-btn" href="/window-cleaning#estimate">Get Quote <span aria-hidden="true">→</span></a><a class="ghost-btn" href="/window-cleaning">Details</a></div>
+            </div>
+          </article>
+          <article class="service-card" id="gutter-cleaning">
+            <img class="service-cover" src="images/gutter-cleaning-1.jpg" alt="Gutter and eavestrough cleaning in Calgary" loading="lazy" decoding="async">
+            <div class="service-content-home">
+              <h3><a href="/gutter-cleaning">Gutter Cleaning</a></h3>
+              <p>Gutter and eavestrough cleaning to help rainwater flow safely away from your home.</p>
+              <ul><li>Debris removal</li><li>Downspout checks and inspection</li></ul>
+              <div class="service-actions"><a onclick="white5_report_conversion_event();" class="water-btn" href="/gutter-cleaning#estimate">Get Quote <span aria-hidden="true">→</span></a><a class="ghost-btn" href="/gutter-cleaning">Details</a></div>
+            </div>
+          </article>
+          <article class="service-card" id="power-washing">
+            <img class="service-cover" src="images/power-washing-1.jpg" alt="Pressure washing in Calgary" loading="lazy" decoding="async">
+            <div class="service-content-home">
+              <h3><a href="/pressure-washing">Pressure Washing</a></h3>
+              <p>Refresh your exterior surfaces with professional pressure washing.</p>
+              <ul><li>Driveways and patios</li><li>Siding and sidewalks</li></ul>
+              <div class="service-actions"><a onclick="white5_report_conversion_event();" class="water-btn" href="/pressure-washing#estimate">Get Quote <span aria-hidden="true">→</span></a><a class="ghost-btn" href="/pressure-washing">Details</a></div>
+            </div>
+          </article>
+          <article class="service-card" id="deck-renovation">
+            <img class="service-cover" src="images/white5-deck-restoration-calgary-large.webp" alt="Restored wood deck in Calgary" loading="lazy" decoding="async">
+            <div class="service-content-home">
+              <h3><a href="/deck-fence-cleaning">Deck &amp; Fence Renovation</a></h3>
+              <p>Bring tired wood back to life with cleaning, sanding and staining.</p>
+              <ul><li>Deck and fence washing</li><li>Sanding and staining</li></ul>
+              <div class="service-actions"><a onclick="white5_report_conversion_event();" class="water-btn" href="/deck-fence-cleaning#estimate">Get Quote <span aria-hidden="true">→</span></a><a class="ghost-btn" href="/deck-fence-cleaning">Details</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-label="Why choose White5"><div class="container"><div class="trust-strip">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7zM8 12l3 3 5-6"/></svg><span><strong>$2M</strong> Liability Insurance</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-13 5 3 3 5-5"/></svg><span><strong>Free</strong> Estimates</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Calgary</strong> &amp; Nearby Areas</span></div>
+    </div></div></section>
+    <section id="recent-work"><div class="container">
+      <div class="section-head gallery-heading"><div><h2>Recent Work</h2><p>See the results for yourself.</p></div><a class="gallery-link" href="/gallery.html">View Gallery <span aria-hidden="true">→</span></a></div>
+      <div class="home-gallery" aria-label="Recent work photographs">
+        <a href="/gallery.html"><img src="/images/window-cleaning-2.jpg" alt="Clean exterior glass" loading="lazy" decoding="async"></a>
+        <a href="/gallery.html"><img src="/images/white5-deck-restoration-calgary-detail.webp" alt="Natural wood deck finish" loading="lazy" decoding="async"></a>
+        <a href="/gallery.html"><img src="/images/power-washing-1.jpg" alt="Pressure washing" loading="lazy" decoding="async"></a>
+        <a href="/gallery.html"><img src="/images/white5-fence-restoration-calgary-wide.webp" alt="Restored fence" loading="lazy" decoding="async"></a>
+      </div></div></section>
     <section id="step-challenge" aria-labelledby="step-challenge-title">
   <div class="container">
     <div class="section-head"><h2 id="step-challenge-title">White5 Step Challenge</h2>
@@ -731,35 +802,6 @@
     document.getElementById('step-challenge').remove();
   }
 </script>
-<section id="services">
-      <div class="container">
-        <div class="section-head"><h2>Exterior Cleaning Services</h2><p>Practical exterior cleaning services for Calgary homes.</p></div>
-        <div class="services-grid">
-          <article class="service-card" id="window-cleaning">
-            <img class="service-cover" src="images/window-cleaning-10.png" alt="Window cleaning by White5 in Calgary" loading="lazy" decoding="async">
-            <h3><a href="/window-cleaning">Window Cleaning in Calgary</a></h3>
-            <p>Window cleaning services for Calgary homes, including exterior window cleaning, interior window cleaning, screen cleaning, and track cleaning for a clearer finish inside and outside.</p>
-            <ul><li>Exterior and interior window cleaning</li><li>Screen cleaning</li><li>Track cleaning</li></ul>
-            <div class="service-actions"><a class="ghost-btn" href="/window-cleaning">Details</a><a class="water-btn" href="/window-cleaning#estimate">Get Quote</a></div>
-          </article>
-          <article class="service-card" id="gutter-cleaning">
-            <img class="service-cover" src="images/gutter-cleaning-1.jpg" alt="Gutter and eavestrough cleaning by White5 in Calgary" loading="lazy" decoding="async">
-            <h3><a href="/gutter-cleaning">Gutter and Eavestrough Cleaning in Calgary</a></h3>
-            <p>Gutter cleaning and eavestrough cleaning for Calgary homes, removing leaves, dirt, and debris to help water flow properly and reduce overflow around the home.</p>
-            <ul><li>Debris removal</li><li>Downspout check</li><li>Basic gutter and eavestrough inspection</li></ul>
-            <div class="service-actions"><a class="ghost-btn" href="/gutter-cleaning">Details</a><a class="water-btn" href="/gutter-cleaning#estimate">Get Quote</a></div>
-          </article>
-          <article class="service-card" id="power-washing">
-            <img class="service-cover" src="images/fence.png" alt="Before and after fence power washing by White5 in Calgary" loading="lazy" decoding="async">
-            <h3><a href="/pressure-washing">Pressure Washing in Calgary</a></h3>
-            <p>Power washing and exterior surface care for Calgary homes, including deck and fence renovation prep, siding washing, and driveway washing.</p>
-            <ul><li>Deck and fence renovation: washing, sanding, and staining prep</li><li>Siding washing</li><li>Driveway washing</li></ul>
-            <div class="service-actions"><a class="ghost-btn" href="/pressure-washing">Details</a><a class="water-btn" href="/pressure-washing#estimate">Get Quote</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="faq"><div class="container"><div class="section-head"><h2>Frequently Asked Questions</h2><p>Helpful answers for exterior cleaning services in Calgary and nearby areas.</p></div><div class="faq-grid">
       <article class="faq-card"><h3>How much does window cleaning cost in Calgary?</h3><p>Window cleaning pricing depends on the number and size of windows, property size, stories, and access. White5 provides free estimates for Calgary homes.</p></article>
       <article class="faq-card"><h3>Do you clean gutters and eavestroughs in Calgary?</h3><p>Yes. White5 provides gutter cleaning and eavestrough cleaning in Calgary, including debris removal, downspout checks, and basic gutter inspection.</p></article>
@@ -774,6 +816,25 @@
       <article class="review-card"><h3>Margaret Stewart</h3><div class="stars">★★★★★</div><p>I had Volodymyr pressure wash my house with 40 years of build up. He was amazing to get it back to looking new.</p></article>
       <article class="review-card"><h3>Qasim S</h3><div class="stars">★★★★★</div><p>He cleaned the gutters on the backside of our home. He was polite, competent, thorough and showed the result of his work.</p></article>
     </div></div></section>
+    <section class="home-contact"><div class="container">
+        <aside class="contact-card" id="contact">
+          <h3>Contact White5</h3>
+          <p>Need window cleaning, gutter cleaning, eavestrough cleaning, or exterior cleaning in Calgary? Reach out directly for a quick estimate.</p>
+          <ul class="contact-list">
+            <li><strong>Phone</strong><a onclick="return gtag_report_conversion('tel:14034793905');" href="tel:14034793905">403-479-3905</a></li>
+            <li><strong>Email</strong><a href="mailto:info@white5.ca">info@white5.ca</a></li>
+            <li><strong>Location</strong>Calgary, Alberta</li>
+            <li><strong>Hours</strong>Monday to Saturday</li>
+          </ul>
+          <div class="social-links" aria-label="White5 social and contact links">
+            <a class="social-link" href="https://www.instagram.com/white5calgary?igsh=MW00Yzl5bTJtOHBlYw==" target="_blank" rel="noopener" aria-label="Visit White5 on Instagram"><img src="images/instagram-icon.jpg" alt="Instagram icon"></a>
+            <a class="social-link" href="https://youtube.com/@white5.calgary?si=Ix8ZeG43A5u_KNmg" target="_blank" rel="noopener" aria-label="Visit White5 on YouTube"><img src="images/youtube-icon.jpg" alt="YouTube icon"></a>
+            <a class="social-link" href="https://www.google.com/search?q=White5+Exterior+Cleaning+Calgary" target="_blank" rel="noopener" aria-label="Find White5 on Google"><img src="images/google-icon.jpg" alt="Google icon"></a>
+            <a class="social-link" href="https://www.facebook.com/share/1LE6FZqZ7b/" target="_blank" rel="noopener" aria-label="Visit White5 on Facebook"><img src="images/facebook-icon.jpg" alt="Facebook icon"></a>
+            <a onclick="return gtag_report_conversion('https://wa.me/14034793905');" class="social-link" href="https://wa.me/14034793905" target="_blank" rel="noopener" aria-label="Message White5 on WhatsApp"><img src="images/whatsapp-icon.jpg" alt="WhatsApp icon"></a>
+          </div>
+        </aside>
+    </div></section>
   </main>
 
   <footer><div class="container">© 2026 White5 Exterior Cleaning | Calgary, Alberta | <a href="mailto:info@white5.ca">info@white5.ca</a> | <a onclick="return gtag_report_conversion('tel:14034793905');" href="tel:14034793905">403-479-3905</a></div></footer>
