@@ -96,7 +96,7 @@ body.light-subpage .page-hero,body.light-subpage.calculator-page .hero,body.ligh
   background:linear-gradient(90deg,#edf9fd 0%,rgba(249,249,242,.96) 62%,rgba(250,235,213,.78) 100%),url("/images/white5-deck-restoration-calgary-detail.webp") center / cover;
 }
 body.light-subpage .page-hero,body.light-subpage.calculator-page .hero { padding:clamp(28px,5vw,56px) 0 34px; }
-body.light-subpage .page-hero-inner,body.light-subpage.calculator-page .hero-inner { text-align:left; margin:0; }
+body.light-subpage .page-hero-inner,body.light-subpage.calculator-page .hero-inner { text-align:left; margin:0 auto; }
 body.light-subpage .gallery-caption { font-weight:650; color:#37566a; }
 body.light-subpage .modal-card { background:#fff; border-color:#dce5e8; }
 body.light-subpage .modal-close { background:#eaf5fa; color:#0a426a; border:1px solid #bddae5; }
