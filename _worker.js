@@ -568,7 +568,7 @@ export default {
     }
 
     if (url.pathname === "/services" || url.pathname === "/services.html") {
-      rewriter = rewriter.on("head", new HtmlAppender(SERVICES_BACKGROUND_STYLES));
+      rewriter = rewriter.on("head", new HtmlAppender(SERVICES_BACKGROUND_STYLES.replaceAll("#estimate ", "body:not(.light-subpage) #estimate ")));
     }
 
     const transformedResponse = rewriter.transform(response);
