@@ -623,6 +623,18 @@
       .hero-pricing a { min-height:100px; }
       body .mobile-bottom-bar a.secondary { font-size:.95rem; }
     }
+    /* CTA hierarchy: matching heights, distinct primary and secondary emphasis. */
+    .hero-actions { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); max-width:620px; gap:10px; }
+    body .hero-actions a, body .mobile-bottom-bar a { min-height:48px; border-radius:12px; font-weight:800; font-size:1rem; }
+    body .hero-actions .water-btn, body .mobile-bottom-bar a.secondary { background:#8de1fa; color:#06283c; border:1px solid #b6f2ff; box-shadow:none; }
+    body .hero-actions .ghost-btn, body .mobile-bottom-bar a:first-child { background:#102d46; color:#edf8ff; border:1px solid #668ba5; box-shadow:none; }
+    body .hero-actions .water-btn:hover, body .mobile-bottom-bar a.secondary:hover { background:#b3efff; }
+    body .hero-actions .ghost-btn:hover, body .mobile-bottom-bar a:first-child:hover { background:#1b405d; }
+    @media(max-width:640px) {
+      .mobile-bottom-bar { grid-template-columns:minmax(0,1fr) minmax(0,2fr); padding:8px; gap:8px; border-radius:16px; }
+      body .mobile-bottom-bar a, body .mobile-bottom-bar a.secondary { min-height:48px; padding:8px 7px; font-size:clamp(.82rem,3.6vw,1rem); }
+      body .hero-actions a { padding:10px 8px; font-size:clamp(.8rem,3.5vw,1rem); }
+    }
   </style>
 </head>
 <body>
@@ -665,7 +677,7 @@
           </h1>
           <p>Professional window and eavestrough cleaning, pressure washing, and deck &amp; fence restoration for Calgary homes. Careful work, clear pricing, and free estimates.</p>
           <div class="hero-pricing" aria-label="Starting prices">
-            <a class="hero-price-window" href="/window-cleaning"><span class="hero-price-label">Window cleaning from</span><strong>$120</strong><small>Homes up to 2,000 sq ft</small><span class="hero-price-arrow" aria-hidden="true">→</span></a>
+            <a class="hero-price-window" href="/window-cleaning"><span class="hero-price-label">Window cleaning from</span><strong>$140</strong><small>Homes up to 2,000 sq ft</small><span class="hero-price-arrow" aria-hidden="true">→</span></a>
             <a class="hero-price-gutter" href="/gutter-cleaning"><span class="hero-price-label">Gutter cleaning from</span><strong>$170</strong><small>Property and access dependent</small><span class="hero-price-arrow" aria-hidden="true">→</span></a>
           </div>
           <p class="hero-price-note">Starting prices + GST. Final estimate depends on scope and access.</p>
@@ -768,7 +780,7 @@
   <script>
     function calculateEstimate() {
       const size = Math.max(0, Number(document.getElementById('houseSize').value) || 0);
-      const estimate = size ? Math.max(size * 0.125, 120) : 0;
+      const estimate = size ? Math.max(size * 0.125, 140) : 0;
       document.getElementById('estimateOutput').textContent = '$' + Math.round(estimate);
     }
   </script>
