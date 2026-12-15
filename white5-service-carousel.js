@@ -3,7 +3,8 @@
   const galleries = [
     ['images/window-cleaning-3.jpg', 'images/window-cleaning-11.jpg'],
     ['images/gutters-cleaning-3.jpg', 'images/gutters-cleaning-6.jpg'],
-    ['images/power-washing-1.jpg', 'images/IMG-20260707-WA0003.jpg']
+    ['images/power-washing-1.jpg', 'images/IMG-20260707-WA0003.jpg'],
+    ['images/white5-deck-restoration-calgary-detail.webp', 'images/white5-fence-restoration-calgary-wide.webp']
   ];
   document.querySelectorAll('.service-card .service-cover').forEach((cover, cardIndex) => {
     const extras = galleries[cardIndex];

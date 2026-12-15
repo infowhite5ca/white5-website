@@ -563,12 +563,12 @@ export default {
 
     if (isHomePage) {
       rewriter = rewriter
-        .on("head", new HtmlAppender(HOME_SERVICE_STYLES + HOME_MOBILE_NAV_STYLES))
+        .on("head", new HtmlAppender(HOME_SERVICE_STYLES.replaceAll("#services ", "body:not(.light-home) #services ") + HOME_MOBILE_NAV_STYLES))
         .on("#faq", new HomeFaqRewriter());
     }
 
     if (url.pathname === "/services" || url.pathname === "/services.html") {
-      rewriter = rewriter.on("head", new HtmlAppender(SERVICES_BACKGROUND_STYLES));
+      rewriter = rewriter.on("head", new HtmlAppender(SERVICES_BACKGROUND_STYLES.replaceAll("#estimate ", "body:not(.light-subpage) #estimate ")));
     }
 
     const transformedResponse = rewriter.transform(response);

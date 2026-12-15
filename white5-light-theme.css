@@ -1,0 +1,153 @@
+
+/* White5 approved warm wood and daylight design, public subpages only. */
+body.light-subpage {
+  color-scheme:light; --text:#0c3554; --muted:#37566a; --ink:#0c3554; --bg:#fffaf2; --card:#fff; --panel:#fff; --card-border:#dce5e8; --border:#dce5e8; --line:#c9dde5; --aqua:#0876b2; --blue:#0876b2; --gold:#a7650b; --shadow:0 5px 20px rgba(23,49,62,.08); --radius:16px;
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text); background:linear-gradient(180deg,#eaf7fc 0,#fffaf2 440px,#fffdf9 60%,#f7eee1 100%);
+}
+html:has(body.light-subpage) { color-scheme:light; }
+body.light-subpage a { color:#0a426a; }
+body.light-subpage h1,body.light-subpage h2,body.light-subpage h3,body.light-subpage h4,body.light-subpage .service-name strong,body.light-subpage .footer-brand,body.light-subpage .faq-list summary,body.light-subpage .step-number {
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; color:#0a3557; font-weight:750; letter-spacing:-.025em; text-shadow:none; -webkit-text-stroke:0; line-height:1.2;
+}
+body.light-subpage h1 { font-size:clamp(2rem,4.2vw,3.4rem); font-weight:800; }
+body.light-subpage h2 { font-size:clamp(1.6rem,3vw,2.3rem); }
+body.light-subpage h3 { font-size:clamp(1.15rem,2vw,1.45rem); }
+body.light-subpage h4 { font-size:1.05rem; }
+body.light-subpage .service-name strong { font-size:clamp(1.25rem,2.5vw,1.8rem); }
+body.light-subpage p,body.light-subpage main li { color:var(--muted); text-shadow:none; }
+body.light-subpage .eyebrow,body.light-subpage .breadcrumb,body.light-subpage .hero__lead { color:#12567c; text-shadow:none; }
+body.light-subpage .breadcrumb span[aria-hidden] { color:#4f788c; }
+body.light-subpage :focus-visible { outline:3px solid #0876b2; outline-offset:3px; }
+body.light-subpage .site-header {
+  background:linear-gradient(100deg,rgba(255,237,209,.58),rgba(252,224,188,.43)),url("/images/white5-deck-restoration-calgary-detail.webp") center 48% / cover;
+  color:#0a3557; border-color:#dfc9ad;
+}
+body.light-subpage .site-header__inner { flex-wrap:wrap; row-gap:6px; padding-bottom:10px; }
+body.light-subpage .site-navigation a,body.light-subpage .site-navigation summary {
+  color:#0a3557; font:700 1rem/1.3 "Manrope",system-ui,sans-serif; text-shadow:none; -webkit-text-stroke:0; letter-spacing:0;
+}
+body.light-subpage .site-navigation details { background:none; border:0; box-shadow:none; overflow:visible; backdrop-filter:none; }
+body.light-subpage .site-navigation summary { padding:0; }
+body.light-subpage .site-navigation summary::after { content:""; position:static; top:auto; right:auto; border-color:#076a9f; font-size:inherit; }
+body.light-subpage .site-navigation__services { background:#fffaf2; border-color:#d8bd9d; }
+body.light-subpage .site-navigation__services a:hover,body.light-subpage .site-navigation__services a[aria-current=page] { background:#e0f2fa; color:#0a3557; }
+body.light-subpage .site-navigation > a[aria-current=page] { border-bottom:2px solid #0876b2; }
+body.light-subpage .site-header__toggle { color:#fff; background:#0a426a; border:1px solid #0a426a; border-radius:12px; }
+body.light-subpage .subpage-whatsapp {
+  flex:0 0 100%; width:100%; order:3; display:flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:5px 12px; border:2px solid #fff;
+  color:#fff; background:#08783f; border-radius:999px; font:800 1rem/1.2 "Manrope",system-ui,sans-serif; text-decoration:none; box-shadow:0 3px 9px rgba(5,90,43,.15);
+}
+body.light-subpage .subpage-whatsapp img { width:30px; height:30px; border-radius:50%; }
+body.light-subpage .subpage-whatsapp:hover { background:#066b37; color:#fff; }
+body.light-subpage .white5-whatsapp-float { color:#fff; }
+body.light-subpage .white5-whatsapp-float:hover { color:#fff; }
+body.light-subpage.header-whatsapp-visible .white5-whatsapp-float { visibility:hidden; opacity:0; pointer-events:none; }
+body.light-subpage .site-header__quote,body.light-subpage .button,body.light-subpage .water-btn,body.light-subpage .ghost-btn,body.light-subpage .estimate-btn,body.light-subpage .request-btn,body.light-subpage .mobile-bottom-bar a {
+  font-family:"Manrope",system-ui,sans-serif; font-size:1rem; font-weight:800; line-height:1.2; text-shadow:none; -webkit-text-stroke:0;
+  min-height:48px; padding:10px 18px; border-radius:999px; text-decoration:none; animation:none; box-shadow:none; text-align:center;
+}
+body.light-subpage .site-header__quote { border-radius:12px; }
+body.light-subpage .site-header__quote,body.light-subpage .button--primary,body.light-subpage .water-btn,body.light-subpage .estimate-btn:not(.request-btn),body.light-subpage .mobile-bottom-bar a.secondary {
+  background:linear-gradient(135deg,#087dbb,#075d9a); color:#fff; border:1px solid #076ca6; box-shadow:0 4px 12px rgba(7,92,153,.15);
+}
+body.light-subpage .button--secondary,body.light-subpage .ghost-btn,body.light-subpage .request-btn,body.light-subpage .mobile-bottom-bar a:first-child {
+  background:#fff; color:#0a426a; border:1px solid #8eb9d0; box-shadow:none;
+}
+body.light-subpage .site-header__quote:hover,body.light-subpage .button--primary:hover,body.light-subpage .water-btn:hover,body.light-subpage .estimate-btn:not(.request-btn):hover,body.light-subpage .mobile-bottom-bar a.secondary:hover { background:#07578c; color:#fff; }
+body.light-subpage .button--secondary:hover,body.light-subpage .ghost-btn:hover,body.light-subpage .request-btn:hover,body.light-subpage .mobile-bottom-bar a:first-child:hover { background:#e7f5fb; color:#0a426a; }
+body.light-subpage .hero__photo { border-color:#bddae5; border-radius:18px; box-shadow:var(--shadow); }
+body.light-subpage .hero__description { max-width:100%; }
+body.light-subpage .hero__actions { gap:10px; }
+body.light-subpage .hero__actions .button--primary { flex:1.35; }
+body.light-subpage .hero__actions .button--secondary { flex:1; }
+body.light-subpage .section > h2::after,body.light-subpage .section-head h2::after { content:""; display:block; width:42px; height:4px; margin-top:8px; border-radius:4px; background:#47b9ec; }
+body.light-subpage .trust-strip,body.light-subpage .trust-bar {
+  background:linear-gradient(100deg,rgba(255,237,209,.72),rgba(252,224,188,.60)),url("/images/white5-deck-restoration-calgary-detail.webp") center / cover;
+  color:#0a3557; border-color:#e0c4a4;
+}
+body.light-subpage .trust-item + .trust-item { border-color:#d9bd99; }
+body.light-subpage .trust-item strong { color:#0a3557; }
+body.light-subpage .icon { color:#0876b2; }
+body.light-subpage .step-number { color:#0876b2; background:#edf8fd; font-size:1.25rem; border-color:#9ecde1; }
+body.light-subpage .service-card,body.light-subpage .review-card,body.light-subpage .faq-list details,body.light-subpage .gallery-item,body.light-subpage .video-card,body.light-subpage .estimate-section,body.light-subpage .privacy-article {
+  background:#fff; border:1px solid #dce5e8; box-shadow:var(--shadow);
+}
+body.light-subpage .service-card h3 { font-size:1.2rem; }
+body.light-subpage .photo-label { color:#fff; }
+body.light-subpage .review-stars { color:#a7650b; }
+body.light-subpage .review-card blockquote { color:#234d65; }
+body.light-subpage .review-card a,body.light-subpage .gallery-link,body.light-subpage .text-button { color:#076ca6; border-color:#dce5e8; }
+body.light-subpage .faq-list summary { font-size:1.05rem; font-weight:750; color:#0a3557; letter-spacing:0; }
+body.light-subpage .faq-list summary::before,body.light-subpage .faq-list summary::after { color:#0876b2; }
+body.light-subpage .estimate-intro h2 { font-size:clamp(1.55rem,3vw,2.1rem); }
+body.light-subpage .quote-form input:not([type=checkbox]):not([type=file]):not([type=hidden]),body.light-subpage .quote-form textarea,body.light-subpage .request-form input:not([type=checkbox]):not([type=hidden]),body.light-subpage .request-form textarea {
+  background:#fff; border:1px solid #a9c5d2; color:#0c3554; border-radius:10px; font:inherit;
+}
+body.light-subpage .quote-form input::placeholder,body.light-subpage .quote-form textarea::placeholder,body.light-subpage .request-form input::placeholder,body.light-subpage .request-form textarea::placeholder { color:#587386; opacity:1; }
+body.light-subpage .field label,body.light-subpage .request-field label { font-weight:700; color:#0a3557; }
+body.light-subpage .photo-picker { color:#0a426a; border-color:#8eb9d0; background:#f4fbff; }
+body.light-subpage .consent input,body.light-subpage .request-consent input { accent-color:#0876b2; }
+body.light-subpage .form-status[data-state=error],body.light-subpage .request-status.error { color:#a82424; }
+body.light-subpage .form-status[data-state=success],body.light-subpage .request-status.success { color:#176d39; }
+body.light-subpage .site-footer,body.light-subpage footer { background:#eaddc9; color:#395365; border-color:#d9c8b4; }
+body.light-subpage footer a,body.light-subpage .site-footer a { color:#0a426a; }
+body.light-subpage .footer-brand { font-size:1.3rem; }
+body.light-subpage .page-hero,body.light-subpage.calculator-page .hero,body.light-subpage.faq-page .hero {
+  background:linear-gradient(90deg,#edf9fd 0%,rgba(249,249,242,.96) 62%,rgba(250,235,213,.78) 100%),url("/images/white5-deck-restoration-calgary-detail.webp") center / cover;
+}
+body.light-subpage .page-hero,body.light-subpage.calculator-page .hero { padding:clamp(28px,5vw,56px) 0 34px; }
+body.light-subpage .page-hero-inner,body.light-subpage.calculator-page .hero-inner { text-align:left; margin:0; }
+body.light-subpage .gallery-caption { font-weight:650; color:#37566a; }
+body.light-subpage .modal-card { background:#fff; border-color:#dce5e8; }
+body.light-subpage .modal-close { background:#eaf5fa; color:#0a426a; border:1px solid #bddae5; }
+body.light-subpage.faq-page .category-nav a { background:#fff; border-color:#b9d7e3; color:#0a426a; }
+body.light-subpage.faq-page .faq-list summary { padding:16px 48px 16px 18px; }
+body.light-subpage.faq-page .cta { background:linear-gradient(135deg,#fffaf2,#ecf8fd); border:1px solid #dce5e8; }
+body.light-subpage.privacy-page article { background:#fff; border-color:#dce5e8; box-shadow:var(--shadow); }
+body.light-subpage.privacy-page article h2 { margin-top:28px; font-size:1.4rem; }
+body.light-subpage.privacy-page article a { overflow-wrap:anywhere; }
+body.light-subpage.calculator-page .service-row { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,2.15fr); align-items:stretch; gap:16px; }
+body.light-subpage.calculator-page .service-photo { background:#fff; border-color:#dce5e8; }
+body.light-subpage.calculator-page .service-photo img { min-height:220px; max-height:100%; object-fit:cover; }
+body.light-subpage.calculator-page .service-content,body.light-subpage.calculator-page .summary-card,body.light-subpage.calculator-page .result-box,body.light-subpage.calculator-page .request-modal-card { background:#fff; border:1px solid #dce5e8; box-shadow:var(--shadow); }
+body.light-subpage.calculator-page .service-code,body.light-subpage.calculator-page .icon,body.light-subpage.calculator-page .summary-icon { background:#e7f5fb; color:#076ca6; border-color:#c5e2ed; }
+body.light-subpage.calculator-page .option-card { background:#f7fbfd; border-color:#dce5e8; }
+body.light-subpage.calculator-page .option-card.field-error { border-color:#b77415; box-shadow:0 0 0 2px rgba(183,116,21,.18); }
+body.light-subpage.calculator-page .title-line { background:#dce5e8; }
+body.light-subpage.calculator-page .service-toggle,body.light-subpage.calculator-page .counter button,body.light-subpage.calculator-page .story-btn,body.light-subpage.calculator-page .surface-btn,body.light-subpage.calculator-page .roof-btn { color:#0a426a; background:#fff; border:1px solid #a9c8d6; font-family:inherit; font-weight:650; }
+body.light-subpage.calculator-page .service-toggle.active,body.light-subpage.calculator-page .story-btn.active,body.light-subpage.calculator-page .surface-btn.active,body.light-subpage.calculator-page .roof-btn.active { color:#fff; background:#0876b2; border-color:#0876b2; }
+body.light-subpage.calculator-page .counter strong { color:#0a3557; }
+body.light-subpage.calculator-page .note,body.light-subpage.calculator-page .unit,body.light-subpage.calculator-page .counter-row { color:#37566a; text-shadow:none; }
+body.light-subpage.calculator-page .price { color:#076ca6; font-family:"Manrope",system-ui,sans-serif; font-weight:800; text-shadow:none; }
+body.light-subpage.calculator-page .option-grid { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
+body.light-subpage.calculator-page .request-modal { z-index:2147483000; }
+body.light-subpage.gallery-page .image-modal { z-index:2147483000; }
+body.light-subpage .mobile-bottom-bar { display:none; }
+@media(max-width:1060px) {
+  body.light-subpage .site-header__inner { gap:8px; }
+  body.light-subpage .site-header__toggle { margin-left:auto; }
+  body.light-subpage .site-navigation { order:4; }
+  body.light-subpage.calculator-page .service-row { grid-template-columns:1fr; }
+  body.light-subpage.calculator-page .service-photo img { height:clamp(160px,28vw,260px); min-height:0; }
+}
+@media(max-width:640px) {
+  body.light-subpage .site-header__inner { width:calc(100% - 22px); }
+  body.light-subpage .site-header__brand { flex-basis:98px; width:98px; height:73px; }
+  body.light-subpage .site-header__brand img { width:145px; margin:-8px 0 0 -24px; }
+  body.light-subpage .site-header__quote { display:none; }
+  body.light-subpage .site-navigation summary { padding:10px 8px; }
+  body.light-subpage.has-mobile-cta { padding-bottom:90px; }
+  body.light-subpage.has-mobile-cta .mobile-bottom-bar { position:fixed; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:999; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:8px; padding:8px; border-radius:16px; background:#0a3d63; border:1px solid #37739b; box-shadow:0 8px 24px rgba(5,40,62,.25); }
+  body.light-subpage .mobile-bottom-bar a { font-size:clamp(.84rem,3.7vw,1rem); padding:8px 6px; min-height:48px; display:flex; align-items:center; justify-content:center; }
+  body.light-subpage .hero__actions .button,body.light-subpage .hero-actions a,body.light-subpage .cta-actions a,body.light-subpage .form-actions .button { font-size:.95rem; padding:10px 9px; }
+  body.light-subpage .hero__photo { height:clamp(220px,66vw,340px); }
+  body.light-subpage .page-hero-inner { text-align:left; }
+  body.light-subpage.calculator-page .option-grid { grid-template-columns:1fr; }
+  body.light-subpage.calculator-page .service-content { padding:16px; }
+  body.light-subpage.calculator-page .service-code { width:46px; height:46px; font-size:1rem; }
+  body.light-subpage.calculator-page .service-title-row { gap:9px; }
+  body.light-subpage .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  body.light-subpage .gallery-caption { font-size:.78rem; padding:8px 10px; }
+  body.light-subpage .gallery-item { border-radius:12px; }
+}
+@media(prefers-reduced-motion:reduce) { html:has(body.light-subpage) { scroll-behavior:auto; } }

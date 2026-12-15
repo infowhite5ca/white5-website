@@ -90,12 +90,36 @@
       footer { text-align: center; line-height: 1.7; }
     }
   </style>
+  <link rel="stylesheet" href="/white5-navigation.css?v=1">
+  <script defer src="/white5-navigation.js?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/white5-light-theme.css?v=20261215-1">
+  <script defer src="/white5-light-theme.js?v=20261215-1"></script>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="/"><img src="logo.png" alt="White5 logo" class="logo-img" /></a>
-      <a class="home-link" href="/">Back to White5</a>
+<body class="light-subpage privacy-page">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="/" aria-label="White5 home"><img src="/logo.png" alt="White5 Exterior Cleaning" width="1536" height="1024"></a>
+      <button class="site-header__toggle" type="button" aria-controls="site-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <details>
+          <summary>Services</summary>
+          <div class="site-navigation__services">
+            <a href="/window-cleaning">Window Cleaning</a>
+            <a href="/gutter-cleaning">Gutter Cleaning</a>
+            <a href="/pressure-washing">Pressure Washing</a>
+            <a href="/deck-fence-cleaning">Deck &amp; Fence Renovation</a>
+          </div>
+        </details>
+        <a href="/gallery.html">Gallery</a>
+        <a href="/window-cleaning#about">About</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+      <a class="site-header__quote" href="/services.html#estimate">Get Free Estimate</a>
+      <a class="subpage-whatsapp" href="https://wa.me/14034793905?text=Hi%20White5%2C%20I%20would%20like%20a%20free%20estimate." target="_blank" rel="noopener" aria-label="Message White5 on WhatsApp"><img src="/images/whatsapp-icon.jpg" alt="" width="30" height="30">WhatsApp us</a>
     </div>
   </header>
 
