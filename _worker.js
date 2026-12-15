@@ -423,7 +423,7 @@ const HOME_FAQ_CONTENT = `<div class="container">
     </article>
   </div>
   <div class="hero-actions">
-    <a class="water-btn" href="/faq.html">View All Questions</a>
+    <a class="water-btn" href="/faq">View All Questions</a>
   </div>
 </div>`;
 
@@ -439,7 +439,7 @@ class HtmlAppender {
 
 class NavigationFaqInjector {
   element(element) {
-    element.append('<a href="/faq.html">FAQ</a>', { html: true });
+    element.append('<a href="/faq">FAQ</a>', { html: true });
   }
 }
 
@@ -451,7 +451,7 @@ class HomeFaqRewriter {
 
 class PrivacyFooterInjector {
   element(element) {
-    element.append(' | <a href="/faq.html">FAQ</a> | <a href="/privacy.html">Privacy Policy</a>', { html: true });
+    element.append(' | <a href="/faq">FAQ</a> | <a href="/privacy">Privacy Policy</a>', { html: true });
   }
 }
 
