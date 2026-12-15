@@ -41,7 +41,7 @@ Acceptance requires successful live MCP calls, not just opening the Search Conso
 4. `gsc_list_sitemaps` must return actual submitted sitemap status (or a confirmed empty list).
 5. `gsc_inspect_url` for `https://www.white5.ca/` must return Google's indexed URL result.
 
-If Google denies the flow, check API enablement, client callback, consent screen audience/test users, and selected owner. A Google OAuth app left in Testing may require periodic reauthorization; verify its publishing status before relying on unattended reports. Do not alter the existing shared project's audience or publishing status without evaluating effects on the other OAuth clients.
+If Google denies the flow, check API enablement, client callback, consent screen audience/test users, and selected owner. Publishing status was verified as **In production**, External, on 2026-12-15. Google still displays a verification notice and a 100-user cap; this connector is restricted to the owner. Do not alter the existing shared project's audience or publishing status without evaluating effects on the other OAuth clients. The companion's own refresh grants expire after 90 days, so periodic reconnection is required.
 
 ## Weekly Local SEO reporting
 
@@ -53,4 +53,14 @@ Include sitemap errors/warnings and indexed status of key landing pages. URL Ins
 
 ## Validation record
 
-Dependency lockfile committed for reproducible installation. Five OAuth/account restriction tests, TypeScript validation, Wrangler dry-run packaging and deployment passed on 2026-12-15; full npm audit reported zero vulnerabilities. Live health/discovery passed and unauthenticated MCP was denied. Google OAuth and authenticated MCP acceptance remain pending until recorded below.
+Dependency lockfile committed for reproducible installation. Five OAuth/account restriction tests, TypeScript validation, Wrangler dry-run packaging and deployment passed on 2026-12-15; full npm audit reported zero vulnerabilities. Live health/discovery passed and unauthenticated MCP was denied.
+
+Google authorization completed successfully and **White5 Search Console** was connected as a separate personal ChatGPT plugin. Authenticated live MCP acceptance was run through ChatGPT on 2026-12-15:
+
+- Property discovery returned `sc-domain:white5.ca` with `siteOwner` permission. The API token and exposed operations remain read-only despite the account's owner role.
+- Query analytics returned 10 real rows and page analytics returned 7 real rows for 2026-12-01 through 2026-12-07.
+- Date comparison returned actual ungrouped property metrics for that week and 2026-11-24 through 2026-11-30, including clicks, impressions, CTR, position and changes.
+- Homepage URL Inspection returned `PASS`, `Submitted and indexed`, successful fetch, and matching user/Google canonical URLs.
+- Sitemap listing successfully returned `{}`. The Search Console UI independently showed **0 submitted sitemaps** for this domain property, confirming the empty result. There is no submitted sitemap status to report for this property; do not confuse this with whether a sitemap file exists on the website. No sitemap was submitted.
+
+The consent flow was also exercised in the real browser. It permits a missing/null Origin from privacy-preserving browsers while requiring the unpredictable authorization state to match the stored HttpOnly browser cookie; explicit foreign origins are rejected. Its CSP allows form navigation to Google's account service. Credentials and OAuth tokens were neither committed nor included in the acceptance report.
