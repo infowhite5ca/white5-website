@@ -50,7 +50,7 @@
           <button class="white5-ai-send" type="submit" aria-label="Send message">➜</button>
         </form>
         <div class="white5-ai-actions">
-          <a href="/services.html#estimate">Get Quote</a>
+          <a href="/services#estimate">Get Quote</a>
           <a href="tel:14034793905">Call 403-479-3905</a>
         </div>
         <div class="white5-ai-note">Contact details are optional. Photos, your message, and any contact details you provide are emailed to White5 for follow-up. Don’t upload IDs or payment information.</div>

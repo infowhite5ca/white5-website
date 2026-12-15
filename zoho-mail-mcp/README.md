@@ -1,104 +1,37 @@
-# White5 Zoho Mail MCP connector
+# Historical standalone Zoho Mail MCP snapshot — do not deploy
 
-Private remote MCP connector for the `info@white5.ca` Zoho Mail mailbox. It is a separate Cloudflare Worker and does not change the website AI assistant.
+This directory contains the old **0.1.0 standalone source**, not the current
+production implementation. Its deployment manifest and Wrangler deployment/dev
+scripts have been removed to prevent overwriting the required live Zoho provider.
+Source history is retained for reference; no credentials, tokens, grants or KV
+namespaces were removed.
 
-## Available tools
+## Current production dependency
 
-- `list_folders` — list mailbox folders.
-- `list_emails` — list Inbox, Sent, Drafts, Spam, Trash, Archive, Notification, or Newsletter.
-- `search_emails` — search message text and metadata.
-- `read_email` — read one message body.
-- `mark_emails_read` — mark up to 50 messages as read or unread.
-- `archive_emails` — archive up to 50 messages.
-- `mark_emails_spam` — move up to 50 messages to Spam.
-- `delete_emails_to_trash` — move up to 50 confirmed messages to Trash; never permanently delete them.
-- `create_draft` — create a draft without sending.
-- `send_email` — send a new email after explicit user confirmation.
-- `reply_email` — send a reply after explicit user confirmation.
+The live `white5-zoho-mail-mcp` Worker is **required** by unified `white5-mcp`.
+The production `ZOHO` service binding targets its named `White5Service` RPC
+entrypoint. That Worker implements mailbox tools, real attachments, gateway
+bearer-token validation and gateway OAuth using `GATEWAY_OAUTH_KV`.
 
-Permanent deletion, mailbox settings, and attachments are intentionally excluded.
+Production was audited on 2026-12-15 as Zoho provider **0.5.1** and unified gateway
+**1.4.0**. The deployed artifact exports `White5Service`; this historical source
+and its former `src/server.ts` entrypoint do not contain that implementation.
+Deploying this snapshot would remove capabilities used by the unified app.
 
-## Security model
+The obsolete Cloudflare Workers Builds connection from repository root `/` was
+disconnected. This removed the failing automatic deployment/check wiring, not the
+Worker. Do not reconnect it to this snapshot or create a replacement production
+Worker from these files.
 
-- ChatGPT authenticates to the connector with OAuth and PKCE.
-- Zoho authenticates the mailbox owner with its Authorization Code flow.
-- The Zoho refresh token is stored in Cloudflare's OAuth KV data and is never returned by an MCP tool.
-- Authorization is rejected unless the Zoho account contains the configured mailbox (`info@white5.ca` by default) and that address can send mail.
-- Read and write permissions are separate MCP scopes.
-- Email content is returned with an explicit untrusted-content warning.
-- Send and reply tools are marked as external write actions and their descriptions require explicit user confirmation.
-- No token, recipient list, subject, or message body is written to logs.
+## Preserve authorization and integrations
 
-## One-time setup
+- Retain both `OAUTH_KV` and `GATEWAY_OAUTH_KV` and their contents.
+- Retain existing Zoho OAuth client credentials and mailbox authorization.
+- Retain `/oauth/zoho/callback`: it also dispatches unified gateway authorizations.
+- Retain the `ZOHO` binding and `White5Service` entrypoint.
+- Retain Square ICS attachment interoperability and confirmation requirements.
+- Keep the website's separately configured Zoho credentials and lead-mail APIs intact.
 
-Requirements: a Cloudflare account and administrator access to the White5 Zoho account.
-
-1. From this directory, sign in to Cloudflare and deploy once to reserve the Worker URL and automatically provision the `OAUTH_KV` binding:
-
-   ```bash
-   npx wrangler login
-   npm run deploy
-   ```
-
-2. In the [Zoho API Console](https://api-console.zoho.com/), create a **Server-based Application** with:
-
-   - Client name: `White5 Zoho Mail Connector`
-   - Homepage URL: the deployed Worker origin, for example `https://white5-zoho-mail-mcp.<your-subdomain>.workers.dev`
-   - Authorized redirect URI: the same origin plus `/oauth/zoho/callback`
-
-   A Zoho Self Client is not suitable because this connector needs a browser OAuth callback.
-
-3. Store the Zoho credentials as Cloudflare secrets. Enter each value only when Wrangler prompts for it:
-
-   ```bash
-   npx wrangler secret put ZOHO_CLIENT_ID
-   npx wrangler secret put ZOHO_CLIENT_SECRET
-   ```
-
-4. Deploy the configured Worker:
-
-   ```bash
-   npm run deploy
-   ```
-
-5. In ChatGPT, enable Developer mode and add a custom MCP app using:
-
-   ```text
-   https://white5-zoho-mail-mcp.<your-subdomain>.workers.dev/mcp
-   ```
-
-   Choose OAuth authentication. During the first connection, sign in to the Zoho Canada account that owns `info@white5.ca` and accept the requested Mail permissions.
-
-## Zoho permissions
-
-The connector requests only:
-
-- `ZohoMail.accounts.READ`
-- `ZohoMail.folders.READ`
-- `ZohoMail.messages.READ`
-- `ZohoMail.messages.CREATE`
-- `ZohoMail.messages.UPDATE`
-- `ZohoMail.messages.DELETE`
-
-The Zoho authorization uses `access_type=offline` so the Worker receives a refresh token. Zoho access tokens are refreshed server-side when tools run.
-
-## Local development
-
-```bash
-cp .dev.vars.example .dev.vars
-npm install
-npm run types
-npm run typecheck
-npm run dev
-```
-
-Never commit `.dev.vars`, client secrets, refresh tokens, access tokens, or Wrangler state.
-
-## Validation
-
-```bash
-npm run typecheck
-npm run dry-run
-```
-
-The dry run builds the exact Cloudflare Worker bundle without deploying it or sending email.
+Future provider releases require authoritative current source, gateway/attachment
+regression tests, a reviewed deployment manifest matching the live bindings, and
+an explicit release plan. See [dependency audit](../docs/zoho-dependency-audit.md).
