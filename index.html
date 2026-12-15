@@ -717,6 +717,45 @@
   @media(max-width:350px) {
     body.light-home #services .service-actions { grid-template-columns:1fr; }
   }
+  /* Final alignment: shared right edge, compact photo arrows on narrow screens. */
+  body.light-home .hero-main { width:min(100%,660px); }
+  body.light-home .hero-main .hero-service-heading,
+  body.light-home .hero-main .hero-pricing,
+  body.light-home .hero-main .hero-actions { width:100%; max-width:100%; }
+  @media(min-width:641px) {
+    body.light-home .hero-service-heading a { padding-right:13px; min-height:48px; }
+    body.light-home .hero-pricing a { min-height:100px; padding-right:60px; background-size:100% 100%,calc(48% - 20px) 100%; background-position:center,right 54px center; }
+    body.light-home .hero-pricing .hero-price-window { background-image:linear-gradient(90deg,#fff 0%,#fff 44%,rgba(255,255,255,.86) 51%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.04) calc(100% - 54px),#fff calc(100% - 53px)),url("/images/window-cleaning-2.jpg"); }
+    body.light-home .hero-pricing .hero-price-gutter { background-image:linear-gradient(90deg,#fff 0%,#fff 44%,rgba(255,255,255,.86) 51%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.04) calc(100% - 54px),#fff calc(100% - 53px)),url("/images/gutter-cleaning-1.jpg"); }
+    body.light-home #services .services-grid { grid-template-columns:minmax(0,1fr); }
+    body.light-home #services .service-card { grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr); gap:20px; }
+    body.light-home #services .service-card .service-cover,
+    body.light-home #services .service-card .service-carousel { min-height:142px; max-height:210px; }
+  }
+  @media(max-width:640px) {
+    body.light-home #services .service-carousel__arrow {
+      top:50%; transform:translateY(-50%); width:44px; height:44px; border:0;
+      background:radial-gradient(circle at center,rgba(3,33,52,.86) 0 13px,rgba(220,244,255,.9) 13px 14px,transparent 14.5px);
+      font:600 21px/1 Arial,sans-serif;
+    }
+    body.light-home #services .service-carousel__previous { left:0; }
+    body.light-home #services .service-carousel__next { right:0; }
+    body.light-home #services .service-carousel__arrow:disabled { opacity:.28; }
+  }
+  @media(min-width:641px) {
+    body.light-home.home-whatsapp-ready .site-header__inner { flex-wrap:wrap; row-gap:6px; padding-bottom:10px; }
+    body.light-home.home-whatsapp-ready .site-header__quote { display:inline-flex; width:auto; }
+    body.light-home.home-whatsapp-ready .home-whatsapp-slot { display:block; width:100%; flex:0 0 100%; height:44px; order:3; }
+  }
+  @media(min-width:1061px) {
+    body.light-home.home-whatsapp-ready .white5-whatsapp-float {
+      box-sizing:border-box; top:calc(var(--wa-y) + var(--wa-view) - env(safe-area-inset-bottom,0px)*var(--wa-t));
+      left:var(--wa-x); bottom:auto; width:var(--wa-width); height:var(--wa-height); min-height:0; justify-content:center; gap:var(--wa-gap); padding:6px;
+      color:#fff; background:#08783f; transform:none; transition:none;
+    }
+    body.light-home.home-whatsapp-ready .white5-whatsapp-float__label { display:block; overflow:hidden; max-width:var(--wa-label); opacity:var(--wa-opacity); }
+    body.light-home.home-whatsapp-ready .white5-whatsapp-float__icon { flex:0 0 34px; }
+  }
   @media(prefers-reduced-motion:reduce) { .light-home * { scroll-behavior:auto; } }
   </style>
 </head>
@@ -906,7 +945,7 @@
       const slot = document.querySelector('.home-whatsapp-slot');
       const link = document.querySelector('.white5-whatsapp-float');
       if (!slot || !link) return;
-      const mobile = window.matchMedia('(max-width: 1060px)');
+      const mobile = window.matchMedia('(min-width: 0px)');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let frame = 0;
       function updateWhatsApp() {
@@ -920,7 +959,7 @@
         const mix = (start, end) => start + (end - start) * t;
         const style = link.style;
         style.setProperty('--wa-x', mix(rect.left, 14) + 'px');
-        style.setProperty('--wa-y', mix(rect.top, -146) + 'px');
+        style.setProperty('--wa-y', mix(rect.top, window.innerWidth <= 640 ? -146 : -68) + 'px');
         style.setProperty('--wa-view', t * 100 + '%');
         style.setProperty('--wa-t', t);
         style.setProperty('--wa-width', mix(rect.width, 50) + 'px');
