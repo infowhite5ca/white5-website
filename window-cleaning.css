@@ -42,7 +42,7 @@ p { color: var(--muted); }
 .hero__photo { width: 100%; height: 470px; object-fit: cover; object-position: center 43%; border: 1px solid #82cce9; border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, .17); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 12px 24px; border: 1px solid #8bd9f4; border-radius: 999px; font-size: 1.55rem; line-height: 1.25; text-align: center; text-decoration: none; }
-.button--primary { color: #002b44; background: linear-gradient(rgba(184, 245, 255, .45), rgba(153, 239, 255, .45)), url('/water.png') center / 180%; text-shadow: 0 1px 3px #fff; box-shadow: 0 0 17px rgba(37, 193, 255, .35), inset 0 0 8px rgba(228, 253, 255, .7); }
+.button--primary { color: #002b44; background: linear-gradient(rgba(184, 245, 255, .45), rgba(153, 239, 255, .45)), url('/images/optimized/water-png.webp') center / 180%; text-shadow: 0 1px 3px #fff; box-shadow: 0 0 17px rgba(37, 193, 255, .35), inset 0 0 8px rgba(228, 253, 255, .7); }
 .button--primary:hover { background-position: 60% 40%; box-shadow: 0 0 22px rgba(83, 219, 255, .55); }
 .button--secondary { color: #fff; background: rgba(3, 29, 45, .58); }
 .button--secondary:hover { background-color: #0a3a54; }
