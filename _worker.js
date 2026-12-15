@@ -563,7 +563,7 @@ export default {
 
     if (isHomePage) {
       rewriter = rewriter
-        .on("head", new HtmlAppender(HOME_SERVICE_STYLES + HOME_MOBILE_NAV_STYLES))
+        .on("head", new HtmlAppender(HOME_SERVICE_STYLES.replaceAll("#services ", "body:not(.light-home) #services ") + HOME_MOBILE_NAV_STYLES))
         .on("#faq", new HomeFaqRewriter());
     }
 
