@@ -41,6 +41,7 @@ describe("private read-only authorization",()=>{
     expect(url.searchParams.get('code_challenge_method')).toBe('S256');
     expect(url.searchParams.get('code_challenge')).toHaveLength(43);
     expect(url.searchParams.get('redirect_uri')).toBe(origin+'/oauth/google/callback');
+    expect((await fetch('/consent',{method:'POST',headers:{origin:'null',cookie},body})).status).toBe(302);
     expect((await fetch('/oauth/google/callback?state='+state+'&code=unused')).status).toBe(403);
     expect(values.size).toBe(1);
   });

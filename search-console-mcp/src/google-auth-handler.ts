@@ -10,7 +10,7 @@ function nonce(request: Request) {
 }
 function escapeHtml(value: string) { return value.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!)); }
 function page(body: string, cookie?: string) {
-  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><title>White5 Search Console</title><body>${body}</body></html>`, {headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","content-security-policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'","referrer-policy":"no-referrer",...(cookie ? {"set-cookie":cookie} : {})}});
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><title>White5 Search Console</title><body>${body}</body></html>`, {headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","content-security-policy":"default-src 'none'; form-action 'self' https://accounts.google.com; frame-ancestors 'none'; base-uri 'none'","referrer-policy":"same-origin",...(cookie ? {"set-cookie":cookie} : {})}});
 }
 
 function callbackUri(request: Request): string {
@@ -50,7 +50,10 @@ async function begin(request: Request, env: ConnectorEnv): Promise<Response> {
 }
 
 async function consent(request: Request, env: ConnectorEnv): Promise<Response> {
-  if (request.headers.get("origin") !== new URL(request.url).origin) return new Response("Invalid origin.", {status:403});
+  const origin = request.headers.get("origin");
+  // Privacy-preserving browsers may omit Origin or send null. The random,
+  // server-stored state must still match the HttpOnly browser cookie below.
+  if (origin && origin !== "null" && origin !== new URL(request.url).origin) return new Response("Invalid origin.", {status:403});
   const form = await request.formData();
   const state = String(form.get("state") || "");
   const raw = await env.OAUTH_KV.get(`google-state:${state}`);
