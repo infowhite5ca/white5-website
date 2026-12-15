@@ -3,7 +3,15 @@ import { type ConnectorEnv, exchangeAuthorizationCode, GOOGLE_SCOPES, identifyGo
 
 const STATE_TTL = 10 * 60;
 const CONNECTOR_SCOPES = ["search:read"];
-interface StoredAuthorization { request: AuthRequest; createdAt: number }
+interface StoredAuthorization { request: AuthRequest; createdAt: number; browserNonce: string; verifier: string }
+const COOKIE = "__Host-white5-gsc";
+function nonce(request: Request) {
+  return request.headers.get("cookie")?.split(";").map(v => v.trim()).find(v => v.startsWith(COOKIE + "="))?.slice(COOKIE.length + 1);
+}
+function escapeHtml(value: string) { return value.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!)); }
+function page(body: string, cookie?: string) {
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><title>White5 Search Console</title><body>${body}</body></html>`, {headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","content-security-policy":"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'","referrer-policy":"no-referrer",...(cookie ? {"set-cookie":cookie} : {})}});
+}
 
 function callbackUri(request: Request): string {
   return `${new URL(request.url).origin}/oauth/google/callback`;
@@ -33,8 +41,22 @@ async function begin(request: Request, env: ConnectorEnv): Promise<Response> {
   catch (error) { if (error instanceof AuthorizationError) return oauthError(error); throw error; }
   const client = await env.OAUTH_PROVIDER.lookupClient(authRequest.clientId);
   if (!client) return new Response("Unknown OAuth client.", { status: 400 });
+  if (!authRequest.codeChallenge || authRequest.codeChallengeMethod !== "S256") return new Response("S256 PKCE is required.", {status:400});
   const state = crypto.randomUUID();
-  await env.OAUTH_KV.put(`google-state:${state}`, JSON.stringify({ request: authRequest, createdAt: Date.now() } satisfies StoredAuthorization), { expirationTtl: STATE_TTL });
+  const browserNonce = crypto.randomUUID();
+  const verifier = crypto.randomUUID() + crypto.randomUUID();
+  await env.OAUTH_KV.put(`google-state:${state}`, JSON.stringify({ request: authRequest, createdAt: Date.now(), browserNonce, verifier } satisfies StoredAuthorization), { expirationTtl: STATE_TTL });
+  return page(`<h1>White5 Search Console</h1><p>Allow ${escapeHtml(client.clientName || authRequest.clientId)} to read White5 search performance, sitemap status and indexed URL status?</p><p>Client redirect: ${escapeHtml(authRequest.redirectUri)}</p><p>Only the authorized owner's Google account and White5 properties are permitted.</p><form method="post" action="/consent"><input type="hidden" name="state" value="${state}"><button>Continue to Google</button></form>`, `${COOKIE}=${browserNonce}; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=${STATE_TTL}`);
+}
+
+async function consent(request: Request, env: ConnectorEnv): Promise<Response> {
+  if (request.headers.get("origin") !== new URL(request.url).origin) return new Response("Invalid origin.", {status:403});
+  const form = await request.formData();
+  const state = String(form.get("state") || "");
+  const raw = await env.OAUTH_KV.get(`google-state:${state}`);
+  if (!raw) return new Response("Authorization expired.", {status:400});
+  const stored = JSON.parse(raw) as StoredAuthorization;
+  if (!nonce(request) || nonce(request) !== stored.browserNonce) return new Response("Browser session mismatch.", {status:403});
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   url.searchParams.set("redirect_uri", callbackUri(request));
@@ -44,6 +66,10 @@ async function begin(request: Request, env: ConnectorEnv): Promise<Response> {
   url.searchParams.set("prompt", "consent");
   url.searchParams.set("include_granted_scopes", "false");
   url.searchParams.set("state", state);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(stored.verifier));
+  url.searchParams.set("code_challenge", btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/, ""));
+  url.searchParams.set("code_challenge_method", "S256");
+  url.searchParams.set("login_hint", env.ALLOWED_GOOGLE_EMAIL);
   return Response.redirect(url, 302);
 }
 
@@ -51,13 +77,14 @@ async function finish(request: Request, env: ConnectorEnv): Promise<Response> {
   const url = new URL(request.url);
   const state = url.searchParams.get("state") || "";
   const raw = state ? await env.OAUTH_KV.get(`google-state:${state}`) : null;
-  if (state) await env.OAUTH_KV.delete(`google-state:${state}`);
   if (!raw) return new Response("Authorization request expired or was already used.", { status: 400 });
   const stored = JSON.parse(raw) as StoredAuthorization;
+  if (!nonce(request) || nonce(request) !== stored.browserNonce) return new Response("Browser session mismatch.", {status:403});
+  await env.OAUTH_KV.delete(`google-state:${state}`);
   if (Date.now() - stored.createdAt > STATE_TTL * 1000) return redirectError(stored.request, "Authorization request expired.");
   if (url.searchParams.get("error")) return redirectError(stored.request, url.searchParams.get("error_description") || "Google access was not granted.");
   try {
-    const tokens = await exchangeAuthorizationCode(env, url.searchParams.get("code") || "", callbackUri(request));
+    const tokens = await exchangeAuthorizationCode(env, url.searchParams.get("code") || "", callbackUri(request), stored.verifier);
     const user = await identifyGoogleUser(env, tokens.accessToken);
     const client = await env.OAUTH_PROVIDER.lookupClient(stored.request.clientId);
     if (!client) return new Response("OAuth client is no longer registered.", { status: 400 });
@@ -82,6 +109,7 @@ export const authHandler: ExportedHandler<ConnectorEnv> = {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/authorize") return begin(request, env);
+    if (request.method === "POST" && url.pathname === "/consent") return consent(request, env);
     if (request.method === "GET" && url.pathname === "/oauth/google/callback") return finish(request, env);
     if (request.method === "GET" && url.pathname === "/") return Response.json({
       ok: true,

@@ -51,6 +51,25 @@ function createServer(env: ConnectorEnv) {
     return ok({siteUrl,startDate,endDate,dimensions,type,...data});
   }catch(e){return failed(e)}});
   server.registerTool("gsc_list_sitemaps",{title:"Read sitemap status",description:"List submitted sitemap status; does not submit or delete.",inputSchema:z.object({siteUrl:siteSchema}),annotations:readOnly},async({siteUrl})=>{try{return ok(await googleRequest(await token(env),sitePath(siteUrl)+"/sitemaps"))}catch(e){return failed(e)}});
+  server.registerTool("gsc_compare_date_ranges", {
+    title: "Compare search performance date ranges",
+    description: "Compare ungrouped property totals for two explicit inclusive date ranges using final data. CTR changes are percentage points; position delta below zero means improvement. Dates use Search Console Pacific time.",
+    inputSchema: z.object({siteUrl:siteSchema,currentStart:dateSchema,currentEnd:dateSchema,previousStart:dateSchema,previousEnd:dateSchema}), annotations:readOnly
+  }, async ({siteUrl,currentStart,currentEnd,previousStart,previousEnd}) => {try {
+    if(validateDate(currentStart)>validateDate(currentEnd)||validateDate(previousStart)>validateDate(previousEnd)) throw new Error("Range start must precede range end.");
+    const accessToken=await token(env);
+    const query=async(startDate:string,endDate:string)=>{
+      const data=await googleRequest(accessToken,sitePath(siteUrl)+"/searchAnalytics/query",{method:"POST",body:JSON.stringify({startDate,endDate,type:"web",dataState:"final",rowLimit:1})});
+      return {startDate,endDate,metrics:Array.isArray(data.rows)&&data.rows.length?data.rows[0] as Record<string,number>:null};
+    };
+    const [current,previous]=await Promise.all([query(currentStart,currentEnd),query(previousStart,previousEnd)]);
+    const changes:Record<string,unknown>={};
+    if(current.metrics&&previous.metrics) for(const key of ["clicks","impressions","ctr","position"]) {
+      const now=current.metrics[key],before=previous.metrics[key];
+      changes[key]={absolute:now-before,percent:before===0?null:(now-before)/before*100,...(key==="ctr"?{percentagePoints:(now-before)*100}:{})};
+    }
+    return ok({siteUrl,current,previous,changes,note:"Empty metrics mean unavailable data, not zero traffic. Totals are queried directly, not summed from query rows."});
+  }catch(e){return failed(e)}});
   server.registerTool("gsc_inspect_url",{title:"Inspect indexed URL",description:"Read Google's indexed version status, not a live test or indexing request.",inputSchema:z.object({siteUrl:siteSchema,inspectionUrl:z.string().url().max(2048)}),annotations:readOnly},async({siteUrl,inspectionUrl})=>{try{
     const u=new URL(inspectionUrl);
     if(u.protocol!=="https:"||!["white5.ca","www.white5.ca"].includes(u.hostname)||u.username||u.password||u.port) throw new Error("Only HTTPS White5 URLs are permitted.");

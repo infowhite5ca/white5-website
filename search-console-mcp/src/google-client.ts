@@ -43,7 +43,7 @@ function errorMessage(payload: JsonObject): string {
   return "Google API request failed.";
 }
 
-export async function exchangeAuthorizationCode(env: ConnectorEnv, code: string, redirectUri: string) {
+export async function exchangeAuthorizationCode(env: ConnectorEnv, code: string, redirectUri: string, verifier: string) {
   const response = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
@@ -53,6 +53,7 @@ export async function exchangeAuthorizationCode(env: ConnectorEnv, code: string,
       code,
       grant_type: "authorization_code",
       redirect_uri: redirectUri,
+      code_verifier: verifier,
     }),
   });
   const payload = await readJson(response);
@@ -62,6 +63,8 @@ export async function exchangeAuthorizationCode(env: ConnectorEnv, code: string,
   if (!refreshToken) throw new GoogleApiError("Google did not return a refresh token. Reconnect with consent enabled.", 400);
   const granted = String(payload.scope || "").split(/\s+/);
   if (!granted.includes("https://www.googleapis.com/auth/webmasters.readonly")) throw new GoogleApiError("Search Console read-only access was not granted.", 403);
+  const permitted = new Set<string>([...GOOGLE_SCOPES, "https://www.googleapis.com/auth/userinfo.email"]);
+  if (granted.some(scope => !permitted.has(scope))) throw new GoogleApiError("Unexpected Google permissions. Use the dedicated read-only OAuth client.", 403);
   return { accessToken, refreshToken };
 }
 
