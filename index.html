@@ -514,7 +514,7 @@
   <link rel="stylesheet" href="/white5-text-contrast.css?v=20261109">
   <style id="white5-home-whatsapp-morph">
     .home-whatsapp-slot { display: none; }
-    @media (max-width: 600px) {
+    @media (max-width: 1060px) {
       .home-whatsapp-ready .site-header__quote { display: none; }
       .home-whatsapp-ready .home-whatsapp-slot { display: block; order: 3; width: 100%; height: 44px; }
       .home-whatsapp-ready .white5-whatsapp-float {
@@ -661,6 +661,61 @@
     .light-home .contact-list { grid-template-columns:1fr; }
     .light-home .mobile-bottom-bar { grid-template-columns:minmax(0,1fr) minmax(0,2fr); padding:8px; gap:8px; border-radius:16px; background:#0a3d63; border:1px solid #37739b; box-shadow:0 8px 24px rgba(5,40,62,.25); }
     body.light-home .mobile-bottom-bar a,body.light-home .mobile-bottom-bar a.secondary { font-size:clamp(.84rem,3.7vw,1rem); padding:8px 6px; min-height:48px; }
+  }
+  /* Refined to match the approved warm, horizontal-card concept. */
+  body.light-home { background:linear-gradient(180deg,#fffaf2 0%,#fffdf9 48%,#f7eee1 100%); }
+  body.light-home .site-header,body.light-home .trust-strip {
+    background:linear-gradient(100deg,rgba(255,237,209,.58),rgba(252,224,188,.43)),url("/images/white5-deck-restoration-calgary-detail.webp") center 48% / cover;
+  }
+  body.light-home .hero { background:linear-gradient(145deg,#e5f6fd,#fef9ed 66%,#efd2ac); }
+  body.light-home .hero::before {
+    background:linear-gradient(90deg,#f6fcff 0%,rgba(246,252,255,.98) 32%,rgba(246,252,255,.86) 48%,rgba(246,252,255,.25) 72%,transparent 100%),url("/images/window-cleaning-2.jpg") right top / 63% 72% no-repeat;
+    opacity:1;
+  }
+  body.light-home .hero::after {
+    background:linear-gradient(90deg,rgba(255,248,237,.97) 0%,rgba(255,248,237,.80) 42%,rgba(255,248,237,.05) 100%),url("/images/white5-deck-restoration-calgary-large.webp") center 65% / cover;
+    inset:45% 0 0; opacity:1; mix-blend-mode:normal;
+    -webkit-mask-image:linear-gradient(transparent 0%,#000 34%); mask-image:linear-gradient(transparent 0%,#000 34%);
+  }
+  body.light-home .hero-main { max-width:660px; }
+  body.light-home .hero-service-heading a { border-bottom-color:rgba(17,85,122,.13); }
+  body.light-home .hero-pricing a { background-size:100% 100%,52% auto; background-color:#fff; }
+  body.light-home .hero-pricing .hero-price-window { background-image:linear-gradient(90deg,#fff 0%,#fff 42%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.06) 82%),url("/images/window-cleaning-2.jpg"); }
+  body.light-home .hero-pricing .hero-price-gutter { background-image:linear-gradient(90deg,#fff 0%,#fff 42%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.06) 82%),url("/images/gutter-cleaning-1.jpg"); }
+  body.light-home #services .services-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  body.light-home #services .service-card {
+    display:grid; grid-template-columns:minmax(0, .78fr) minmax(0, 1.22fr); align-items:stretch; gap:12px; min-height:0; padding:11px;
+    background:#fff !important; background-image:none !important; border:1px solid #e4e9e9; box-shadow:0 3px 13px rgba(26,62,82,.09); border-radius:16px;
+  }
+  body.light-home #services .service-card h3,body.light-home #services .service-card h3 a { color:#0a3557; -webkit-text-stroke:0; text-shadow:none; }
+  body.light-home #services .service-card p,body.light-home #services .service-card ul,body.light-home #services .service-card li { color:#37566a; -webkit-text-stroke:0; text-shadow:none; }
+  body.light-home #services .service-card h3 { font-size:clamp(1rem,1.7vw,1.23rem); line-height:1.22; }
+  body.light-home #services .service-card p,body.light-home #services .service-card ul { font-size:.88rem; line-height:1.45; }
+  body.light-home #services .service-card .service-cover,body.light-home #services .service-card .service-carousel { height:100%; min-height:160px; aspect-ratio:auto; object-fit:cover; margin:0; }
+  body.light-home #services .service-card .service-carousel__track > img { height:100%; min-height:0; width:100%; }
+  body.light-home #services .service-actions { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:6px; }
+  body.light-home #services .service-actions a { font-family:"Manrope",system-ui,sans-serif; min-height:44px; font-size:.83rem; font-weight:750; text-shadow:none; border-radius:999px; padding:7px 5px; }
+  body.light-home #services .service-actions .water-btn { color:#fff; background:linear-gradient(135deg,#0787c5,#075c99); }
+  body.light-home #services .service-actions .ghost-btn { color:#0a426a; background:#fff; }
+  body.light-home .hero-actions a,body.light-home .mobile-bottom-bar a { border-radius:999px; }
+  body.light-home .white5-whatsapp-float { color:#fff; font-family:"Manrope",system-ui,sans-serif; }
+  @media(max-width:1000px) {
+    body.light-home #services .services-grid { grid-template-columns:1fr; }
+    body.light-home .site-header__toggle { margin-left:auto; }
+  }
+  @media(max-width:640px) {
+    body.light-home .hero::before {
+      background:linear-gradient(90deg,#f6fcff 0%,rgba(246,252,255,.94) 40%,rgba(246,252,255,.76) 63%,rgba(246,252,255,.24) 100%),url("/images/window-cleaning-2.jpg") right top / auto 68% no-repeat;
+    }
+    body.light-home .hero::after { inset:44% 0 0; background:linear-gradient(90deg,rgba(255,248,237,.97) 0%,rgba(255,248,237,.84) 55%,rgba(255,248,237,.38) 100%),url("/images/white5-deck-restoration-calgary-large.webp") right bottom / cover; }
+    body.light-home #services .service-card { grid-template-columns:minmax(0,.67fr) minmax(0,1.33fr); gap:10px; padding:9px; }
+    body.light-home #services .service-card h3 { font-size:1.04rem; }
+    body.light-home #services .service-card p,body.light-home #services .service-card ul { font-size:.83rem; }
+    body.light-home #services .service-card .service-cover,body.light-home #services .service-card .service-carousel { min-height:140px; }
+    body.light-home #services .service-actions a { font-size:.78rem; }
+  }
+  @media(max-width:350px) {
+    body.light-home #services .service-actions { grid-template-columns:1fr; }
   }
   @media(prefers-reduced-motion:reduce) { .light-home * { scroll-behavior:auto; } }
   </style>
@@ -851,7 +906,7 @@
       const slot = document.querySelector('.home-whatsapp-slot');
       const link = document.querySelector('.white5-whatsapp-float');
       if (!slot || !link) return;
-      const mobile = window.matchMedia('(max-width: 600px)');
+      const mobile = window.matchMedia('(max-width: 1060px)');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let frame = 0;
       function updateWhatsApp() {
