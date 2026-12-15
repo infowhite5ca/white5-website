@@ -1,0 +1,402 @@
+[
+  {
+    "original": "logo.png",
+    "variant": "images/optimized/logo-png.webp",
+    "before_bytes": 2356990,
+    "after_bytes": 115600,
+    "width": 600,
+    "height": 400
+  },
+  {
+    "original": "images/window-cleaning-10.png",
+    "variant": "images/optimized/window-cleaning-10-png.webp",
+    "before_bytes": 2361982,
+    "after_bytes": 204646,
+    "width": 1402,
+    "height": 1122
+  },
+  {
+    "original": "images/gutter-cleaning-1.jpg",
+    "variant": "images/optimized/gutter-cleaning-1-jpg.webp",
+    "before_bytes": 3089390,
+    "after_bytes": 301806,
+    "width": 1600,
+    "height": 747
+  },
+  {
+    "original": "images/window-cleaning-2.jpg",
+    "variant": "images/optimized/window-cleaning-2-jpg.webp",
+    "before_bytes": 1768072,
+    "after_bytes": 106050,
+    "width": 1600,
+    "height": 747
+  },
+  {
+    "original": "water.png",
+    "variant": "images/optimized/water-png.webp",
+    "before_bytes": 396515,
+    "after_bytes": 52510,
+    "width": 579,
+    "height": 367
+  },
+  {
+    "original": "wc-white5.jpg",
+    "variant": "images/optimized/wc-white5-jpg.webp",
+    "before_bytes": 8877508,
+    "after_bytes": 515108,
+    "width": 1600,
+    "height": 1233
+  },
+  {
+    "original": "images/window-cleaning-1.jpg",
+    "variant": "images/optimized/window-cleaning-1-jpg.webp",
+    "before_bytes": 3212307,
+    "after_bytes": 350082,
+    "width": 747,
+    "height": 1600
+  },
+  {
+    "original": "images/window-cleaning-0.png",
+    "variant": "images/optimized/window-cleaning-0-png-thumb.webp",
+    "before_bytes": 2705562,
+    "after_bytes": 113276,
+    "width": 675,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-1.jpg",
+    "variant": "images/optimized/window-cleaning-1-jpg-thumb.webp",
+    "before_bytes": 3212307,
+    "after_bytes": 108758,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-2.jpg",
+    "variant": "images/optimized/window-cleaning-2-jpg-thumb.webp",
+    "before_bytes": 1768072,
+    "after_bytes": 32446,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/window-cleaning-3.jpg",
+    "variant": "images/optimized/window-cleaning-3-jpg-thumb.webp",
+    "before_bytes": 1958412,
+    "after_bytes": 70064,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-4.jpg",
+    "variant": "images/optimized/window-cleaning-4-jpg-thumb.webp",
+    "before_bytes": 2820224,
+    "after_bytes": 143960,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-5.png",
+    "variant": "images/optimized/window-cleaning-5-png-thumb.webp",
+    "before_bytes": 2482691,
+    "after_bytes": 142896,
+    "width": 900,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-6.png",
+    "variant": "images/optimized/window-cleaning-6-png-thumb.webp",
+    "before_bytes": 2420596,
+    "after_bytes": 103628,
+    "width": 900,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-7.png",
+    "variant": "images/optimized/window-cleaning-7-png-thumb.webp",
+    "before_bytes": 2552746,
+    "after_bytes": 157724,
+    "width": 900,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-8.png",
+    "variant": "images/optimized/window-cleaning-8-png-thumb.webp",
+    "before_bytes": 2694329,
+    "after_bytes": 113740,
+    "width": 900,
+    "height": 675
+  },
+  {
+    "original": "images/window-cleaning-9.png",
+    "variant": "images/optimized/window-cleaning-9-png-thumb.webp",
+    "before_bytes": 2101863,
+    "after_bytes": 80174,
+    "width": 900,
+    "height": 720
+  },
+  {
+    "original": "images/window-cleaning-10.png",
+    "variant": "images/optimized/window-cleaning-10-png-thumb.webp",
+    "before_bytes": 2361982,
+    "after_bytes": 85854,
+    "width": 900,
+    "height": 720
+  },
+  {
+    "original": "images/window-cleaning-11.jpg",
+    "variant": "images/optimized/window-cleaning-11-jpg-thumb.webp",
+    "before_bytes": 343724,
+    "after_bytes": 200752,
+    "width": 675,
+    "height": 900
+  },
+  {
+    "original": "images/gutter-cleaning-1.jpg",
+    "variant": "images/optimized/gutter-cleaning-1-jpg-thumb.webp",
+    "before_bytes": 3089390,
+    "after_bytes": 91706,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/gutters-cleaning-3.jpg",
+    "variant": "images/optimized/gutters-cleaning-3-jpg-thumb.webp",
+    "before_bytes": 326605,
+    "after_bytes": 192532,
+    "width": 900,
+    "height": 900
+  },
+  {
+    "original": "images/gutters-cleaning-4.jpg",
+    "variant": "images/optimized/gutters-cleaning-4-jpg-thumb.webp",
+    "before_bytes": 1768072,
+    "after_bytes": 32446,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/gutters-cleaning-5.jpg",
+    "variant": "images/optimized/gutters-cleaning-5-jpg-thumb.webp",
+    "before_bytes": 3310725,
+    "after_bytes": 101096,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/gutters-cleaning-6.jpg",
+    "variant": "images/optimized/gutters-cleaning-6-jpg-thumb.webp",
+    "before_bytes": 3839871,
+    "after_bytes": 111308,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/gutters-cleaning-7.jpg",
+    "variant": "images/optimized/gutters-cleaning-7-jpg-thumb.webp",
+    "before_bytes": 2514584,
+    "after_bytes": 71910,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/gutters-cleaning-9.jpg",
+    "variant": "images/optimized/gutters-cleaning-9-jpg-thumb.webp",
+    "before_bytes": 3226283,
+    "after_bytes": 95920,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/gutters-cleaning-10.jpg",
+    "variant": "images/optimized/gutters-cleaning-10-jpg-thumb.webp",
+    "before_bytes": 2000348,
+    "after_bytes": 62558,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/fence.png",
+    "variant": "images/optimized/fence-png-thumb.webp",
+    "before_bytes": 543962,
+    "after_bytes": 64310,
+    "width": 496,
+    "height": 429
+  },
+  {
+    "original": "images/20260822_102033.jpg",
+    "variant": "images/optimized/20260822_102033-jpg-thumb.webp",
+    "before_bytes": 524405,
+    "after_bytes": 130838,
+    "width": 900,
+    "height": 507
+  },
+  {
+    "original": "images/IMG-20260707-WA0003.jpg",
+    "variant": "images/optimized/IMG-20260707-WA0003-jpg-thumb.webp",
+    "before_bytes": 436069,
+    "after_bytes": 85310,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/white5-deck-restoration-calgary-large.webp",
+    "variant": "images/optimized/white5-deck-restoration-calgary-large-webp-thumb.webp",
+    "before_bytes": 217506,
+    "after_bytes": 104222,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/white5-fence-restoration-calgary-wide.webp",
+    "variant": "images/optimized/white5-fence-restoration-calgary-wide-webp-thumb.webp",
+    "before_bytes": 209642,
+    "after_bytes": 90232,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/white5-deck-restoration-calgary-upper.webp",
+    "variant": "images/optimized/white5-deck-restoration-calgary-upper-webp-thumb.webp",
+    "before_bytes": 130250,
+    "after_bytes": 70546,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/white5-deck-restoration-calgary-multilevel.webp",
+    "variant": "images/optimized/white5-deck-restoration-calgary-multilevel-webp-thumb.webp",
+    "before_bytes": 170632,
+    "after_bytes": 85098,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/white5-fence-restoration-calgary-close.webp",
+    "variant": "images/optimized/white5-fence-restoration-calgary-close-webp-thumb.webp",
+    "before_bytes": 146292,
+    "after_bytes": 70552,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/white5-deck-restoration-calgary-detail.webp",
+    "variant": "images/optimized/white5-deck-restoration-calgary-detail-webp-thumb.webp",
+    "before_bytes": 194478,
+    "after_bytes": 94404,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/deck-restoration-calgary-3.webp",
+    "variant": "images/optimized/deck-restoration-calgary-3-webp-thumb.webp",
+    "before_bytes": 175640,
+    "after_bytes": 82094,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/deck-restoration-calgary-4.webp",
+    "variant": "images/optimized/deck-restoration-calgary-4-webp-thumb.webp",
+    "before_bytes": 153820,
+    "after_bytes": 73354,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/deck-restoration-calgary-5.webp",
+    "variant": "images/optimized/deck-restoration-calgary-5-webp-thumb.webp",
+    "before_bytes": 207742,
+    "after_bytes": 96378,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/deck-restoration-calgary-6.webp",
+    "variant": "images/optimized/deck-restoration-calgary-6-webp-thumb.webp",
+    "before_bytes": 210110,
+    "after_bytes": 87460,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/deck-restoration-calgary-7.webp",
+    "variant": "images/optimized/deck-restoration-calgary-7-webp-thumb.webp",
+    "before_bytes": 163456,
+    "after_bytes": 77636,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/deck-restoration-calgary-8.webp",
+    "variant": "images/optimized/deck-restoration-calgary-8-webp-thumb.webp",
+    "before_bytes": 147368,
+    "after_bytes": 71490,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/deck-restoration-calgary-9.webp",
+    "variant": "images/optimized/deck-restoration-calgary-9-webp-thumb.webp",
+    "before_bytes": 211246,
+    "after_bytes": 102810,
+    "width": 900,
+    "height": 420
+  },
+  {
+    "original": "images/deck-restoration-calgary-10.webp",
+    "variant": "images/optimized/deck-restoration-calgary-10-webp-thumb.webp",
+    "before_bytes": 150178,
+    "after_bytes": 70704,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/deck-restoration-calgary-11.webp",
+    "variant": "images/optimized/deck-restoration-calgary-11-webp-thumb.webp",
+    "before_bytes": 150318,
+    "after_bytes": 77010,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/deck-restoration-calgary-12.webp",
+    "variant": "images/optimized/deck-restoration-calgary-12-webp-thumb.webp",
+    "before_bytes": 127866,
+    "after_bytes": 65800,
+    "width": 420,
+    "height": 900
+  },
+  {
+    "original": "images/window-cleaning-3.jpg",
+    "variant": "images/optimized/window-cleaning-3-jpg.webp",
+    "before_bytes": 1958412,
+    "after_bytes": 189962,
+    "width": 747,
+    "height": 1600
+  },
+  {
+    "original": "images/gutters-cleaning-6.jpg",
+    "variant": "images/optimized/gutters-cleaning-6-jpg.webp",
+    "before_bytes": 3839871,
+    "after_bytes": 384276,
+    "width": 1600,
+    "height": 747
+  },
+  {
+    "original": "images/IMG-20260707-WA0003.jpg",
+    "variant": "images/optimized/IMG-20260707-WA0003-jpg.webp",
+    "before_bytes": 436069,
+    "after_bytes": 239242,
+    "width": 1600,
+    "height": 748
+  },
+  {
+    "original": "images/gutters-cleaning-3.jpg",
+    "variant": "images/optimized/gutters-cleaning-3-jpg.webp",
+    "before_bytes": 326605,
+    "after_bytes": 233628,
+    "width": 935,
+    "height": 935
+  }
+]
