@@ -756,6 +756,14 @@
     body.light-home.home-whatsapp-ready .white5-whatsapp-float__label { display:block; overflow:hidden; max-width:var(--wa-label); opacity:var(--wa-opacity); }
     body.light-home.home-whatsapp-ready .white5-whatsapp-float__icon { flex:0 0 34px; }
   }
+  /* Desktop contact: use the available card width, rather than the legacy narrow sidebar. */
+  @media(min-width:641px) {
+    body.light-home .home-contact .contact-card > p { max-width:none; width:100%; }
+    body.light-home .home-contact .contact-list { max-width:none; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(min-width:1000px) {
+    body.light-home .home-contact .contact-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  }
   @media(prefers-reduced-motion:reduce) { .light-home * { scroll-behavior:auto; } }
   </style>
 </head>
