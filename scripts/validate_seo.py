@@ -4,6 +4,7 @@ Usage: python scripts/validate_seo.py http://127.0.0.1:8788
 Does not submit forms, request indexing, or call external business APIs.
 """
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -24,6 +25,7 @@ class Page(HTMLParser):
         self.canonicals, self.titles, self.h1s, self.links = [], [], [], []
         self.descriptions, self.robots, self.schemas, self.ids = [], [], [], set()
         self.capture, self.text = None, ""
+        self.scripts = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -33,6 +35,8 @@ class Page(HTMLParser):
             self.canonicals.append(a.get("href"))
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+        if tag == "script" and a.get("src", "").startswith("/"):
+            self.scripts.append(a["src"])
         if tag == "meta" and a.get("name") == "description":
             self.descriptions.append(a.get("content", ""))
         if tag == "meta" and a.get("name") == "robots":
@@ -89,6 +93,17 @@ def main():
             if target.path in pages and target.fragment:
                 assert target.fragment in pages[target.path].ids, (path, "missing anchor", link)
     print("PASS: internal canonical links and public-page fragment destinations")
+
+    for script in {src for page in pages.values() for src in page.scripts}:
+        status, _, body = fetch(script)
+        assert status == 200, ("script unavailable", script, status)
+        for link in re.findall(r'''href=["']([^"']+)["']''', body):
+            target = urlsplit(urljoin(ORIGIN, link))
+            if target.netloc == "www.white5.ca":
+                assert not target.path.endswith(".html"), (script, "redirecting generated link", link)
+                if target.path in pages and target.fragment:
+                    assert target.fragment in pages[target.path].ids, (script, "missing generated anchor", link)
+    print("PASS: generated links in first-party scripts use canonical routes and valid anchors")
 
     status, _, body = fetch("/sitemap.xml")
     assert status == 200
