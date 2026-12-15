@@ -57,9 +57,10 @@
       font-family: Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top right, rgba(94,203,255,0.18), transparent 26%),
-        radial-gradient(circle at left center, rgba(138,240,255,0.12), transparent 24%),
-        linear-gradient(180deg, #0c4990 0%, #2a5035 42%, #86854d 100%);
+        radial-gradient(ellipse at 100% 12%, rgba(44,132,196,.20), transparent 48%),
+        radial-gradient(ellipse at 0% 62%, rgba(19,92,145,.17), transparent 50%),
+        linear-gradient(180deg, #0c3153 0%, #09243c 36%, #061a2d 75%, #041421 100%);
+      background-color: #061a2d;
     }
 
     a { color: #fff; text-decoration: none; }
@@ -566,6 +567,13 @@
       .hero-pricing { width: 100%; }
       body .mobile-bottom-bar a { padding: 8px 10px; font-size: .95rem; }
     }
+    /* Full homepage backdrop: continuous navy palette and quiet water texture. */
+    body { position: relative; isolation: isolate; }
+    body::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: url("/water.png") center top / min(1200px, 100vw) auto repeat-y;
+      opacity: .04;
+    }
     /* Navy hero with exterior photo fragments and a restrained water texture. */
     body { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; }
     body h1, body h2, body h3, body .site-navigation a, body .site-navigation summary,
@@ -575,7 +583,7 @@
       font-weight: 700; -webkit-text-stroke: 0; text-shadow: none;
     }
     body .mobile-bottom-bar a.secondary { font-size: 1rem; padding: 8px 10px; min-height: 46px; }
-    .hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(145deg,#041423 0%,#092b49 55%,#0c4990 100%); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(145deg,#041423 0%,#092b49 55%,#0c3153 100%); }
     .hero::before,.hero::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; }
     .hero::before {
       background:
