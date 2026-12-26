@@ -4,7 +4,8 @@
     ['images/optimized/window-cleaning-3-jpg.webp', 'images/window-cleaning-11.jpg'],
     ['images/optimized/gutters-cleaning-3-jpg.webp', 'images/optimized/gutters-cleaning-6-jpg.webp'],
     ['images/power-washing-1.jpg', 'images/optimized/IMG-20260707-WA0003-jpg.webp'],
-    ['images/white5-deck-restoration-calgary-detail.webp', 'images/white5-fence-restoration-calgary-wide.webp']
+    ['images/white5-deck-restoration-calgary-detail.webp', 'images/white5-fence-restoration-calgary-wide.webp'],
+    ['/images/flooring/vinyl-installation-in-progress.webp', '/images/flooring/office-carpet-tile-installation.webp']
   ];
   document.querySelectorAll('.service-card .service-cover').forEach((cover, cardIndex) => {
     const extras = galleries[cardIndex];

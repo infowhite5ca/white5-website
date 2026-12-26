@@ -92,8 +92,9 @@ PUBLIC BUSINESS INFORMATION
 - White5 may also serve Airdrie, Okotoks, and Chestermere depending on the job and schedule.
 - Phone: 403-479-3905.
 - Email: info@white5.ca.
-- General estimate page: https://www.white5.ca/services.html#estimate
+- General estimate page: https://www.white5.ca/services#estimate
 - Deck and fence quote page: https://www.white5.ca/deck-fence-cleaning
+- Flooring and baseboard quote page: https://www.white5.ca/flooring#estimate
 
 SERVICES
 1. Window cleaning: exterior-only or inside-and-out service. Exterior work may use purified-water water-fed-pole equipment or traditional methods depending on access and the job.
@@ -103,6 +104,7 @@ SERVICES
 5. Gutter and eavestrough cleaning: useful details are approximate length, number of storeys, roof/access conditions, guards, and visible blockage.
 6. Deck and fence work: cleaning, preparation, sanding, and staining-related work may be available depending on condition. The customer chooses and normally supplies the stain unless White5 specifically agrees otherwise. White5 does not choose the colour, product, or purchase price for the customer.
 7. Limited exterior and power-washing services may be available depending on the surface, access, and project details.
+8. Flooring & baseboards: vinyl plank (LVP), laminate, carpet tile, flooring removal, suitable subfloor preparation, baseboard/cove base and transitions for commercial and residential properties. Available year-round. Flooring prices are personalized; never apply exterior-cleaning minimums or invent square-foot rates for flooring. Ask about location, approximate area, existing and desired floor, removal, baseboards, property type, photos and schedule. Use the flooring request page.
 
 APPROVED PRICING POLICY
 - All prices are in Canadian dollars.

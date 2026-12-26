@@ -86,14 +86,15 @@ test('new personal estimates do not invent a zero-dollar price', async () => {
 for (const [slug, service] of [
   ['pressure-washing', 'Pressure Washing'],
   ['gutter-cleaning', 'Gutter and Eavestrough Cleaning'],
+  ['flooring', 'Flooring &amp; Baseboards'],
 ]) {
   test(`${slug} page submits its own service and source in the delivered enquiry`, async () => {
     const page = readFileSync(new URL(`../${slug}.html`, import.meta.url), 'utf8');
-    const services = page.match(/<input\b[^>]*name="services"[^>]*value="([^"]+)"/)[1];
+    const services = page.match(/<input\b[^>]*name="services"[^>]*value="([^"]+)"/)[1].replaceAll('&amp;', '&');
     const details = page.match(/<input\b[^>]*name="details"[^>]*value="([^"]+)"/)[1];
     const response = await handleServiceRequest(multipartRequest({ services: [services], details, notes: '' }), env);
     assert.equal(response.status, 200);
-    assert.ok(mail.content.includes(`Services: ${service}`));
+    assert.ok(mail.content.includes(`Services: ${service.replaceAll('&amp;', '&')}`));
     assert.ok(mail.content.includes(details));
     assert.doesNotMatch(mail.content, /Window Cleaning|Estimated starting price|\$0/);
   });

@@ -15,7 +15,7 @@ from urllib.parse import urljoin, urlsplit
 ORIGIN = "https://www.white5.ca"
 BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:8788"
 PATHS = ["/", "/window-cleaning", "/gutter-cleaning", "/pressure-washing",
-         "/deck-fence-cleaning", "/services", "/gallery", "/faq", "/privacy"]
+         "/deck-fence-cleaning", "/flooring", "/services", "/gallery", "/faq", "/privacy"]
 UTILITY = ["/font-preview", "/meta-admin", "/zoho-admin", "/zoho-token-exchange"]
 
 
@@ -126,7 +126,7 @@ def main():
     print("PASS: utility pages stay noindex; missing pages and assets return HTTP 404")
 
     for source, destination in (("/index.html", "/"), ("/gallery.html", "/gallery"),
-                                ("/privacy.html", "/privacy"), ("/deck-fence-quote.html", "/deck-fence-cleaning")):
+                                ("/privacy.html", "/privacy"), ("/flooring.html", "/flooring"), ("/deck-fence-quote.html", "/deck-fence-cleaning")):
         status, final, _ = fetch(source + "?utm_source=seo-validation")
         assert status == 200 and final == BASE + destination + "?utm_source=seo-validation", (source, final)
     print("PASS: legacy links resolve and retain attribution query parameters")
