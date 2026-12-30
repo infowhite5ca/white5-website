@@ -549,7 +549,7 @@ export default {
       .on("nav.nav", new NavigationFaqInjector())
       .on("#consent", new ConsentInputInjector());
 
-    const serviceLandingPaths = ["/window-cleaning", "/gutter-cleaning", "/pressure-washing", "/deck-fence-cleaning"];
+    const serviceLandingPaths = ["/window-cleaning", "/gutter-cleaning", "/pressure-washing", "/deck-fence-cleaning", "/flooring"];
     const isServiceLandingPage = serviceLandingPaths.some(path => url.pathname === path || url.pathname === `${path}.html`);
     if (!isServiceLandingPage) {
       rewriter = rewriter.on("footer .container", new PrivacyFooterInjector());

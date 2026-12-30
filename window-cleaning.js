@@ -145,6 +145,10 @@
       await ensureProtection();
       if (!tokenInput.value) throw new Error('Please complete the spam protection check, then send your request.');
       const data = new FormData(form);
+      const extraDetails = Array.from(form.querySelectorAll('[data-quote-detail]'))
+        .filter(field => field.value.trim())
+        .map(field => field.dataset.quoteDetail + ': ' + field.value.trim());
+      if (extraDetails.length) data.set('details', [data.get('details'), ...extraDetails].filter(Boolean).join('\n'));
       data.delete('contact');
       data.delete('photos');
       data.set('email', contactFields.email);
