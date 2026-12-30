@@ -187,3 +187,16 @@ test('configuration returns only the configured public key and never substitutes
   const missing = handleServiceRequestConfig(new Request('https://www.white5.ca/api/service-request-config'), {});
   assert.equal(missing.status, 503);
 });
+
+test('deck and railing form choices send the selected service to Zoho without a price', async () => {
+  const page = readFileSync(new URL('../deck-fence-cleaning.html', import.meta.url), 'utf8');
+  assert.match(page, /<select\b[^>]*name="services"/);
+  const details = page.match(/<input\b[^>]*name="details"[^>]*value="([^"]+)"/)[1];
+  for (const service of ['Deck and Fence Cleaning and Staining', 'Wooden Railing Installation']) {
+    assert.ok(page.includes('value="' + service + '"'));
+    const response = await handleServiceRequest(multipartRequest({ services: [service], details, notes: '' }), env);
+    assert.equal(response.status, 200);
+    assert.ok(mail.content.includes('Services: ' + service));
+    assert.doesNotMatch(mail.content, /Estimated starting price|\$0/);
+  }
+});
